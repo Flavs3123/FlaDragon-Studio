@@ -10,41 +10,33 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",sans-serif;padding-bottom:80px}
   h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;margin:0}
-  header{position:sticky;top:0;z-index:20;background:rgba(18,18,21,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  .wrap{max-width:980px;margin:32px auto;padding:0 20px;display:grid;gap:24px}
+  header{position:sticky;top:0;z-index:20;background:rgba(18,18,21,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .wrap{max-width:1000px;margin:32px auto;padding:0 20px;display:grid;gap:24px}
   .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
   .panel h2{font-size:18px;margin-bottom:16px;color:var(--accent)}
   .grid-2{display:grid;gap:14px;grid-template-columns:1fr}
   .grid-3{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr} .grid-3{grid-template-columns:repeat(3,1fr)}}
   .colors{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
-  input[type=text],input[type=number],input[type=url],textarea,select{
-    width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;
-    color:var(--fg);padding:10px 12px;font-family:inherit;font-size:14px;outline:none
-  }
-  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-  input[type=color]{width:100%;height:42px;border:none;border-radius:8px;background:none;cursor:pointer}
-  textarea{resize:vertical;min-height:74px}
-  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:.2s}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number],input[type=url],textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:var(--fg);padding:10px 12px;font-family:inherit;font-size:14px}
+  input[type=color]{width:100%;height:42px;border:none;background:none;cursor:pointer}
+  textarea{resize:vertical;min-height:70px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:999px;padding:9px 15px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
   .btn-primary{background:var(--primary);color:#fff}
   .btn-accent{background:var(--accent);color:#000}
   .btn-ghost{background:rgba(255,255,255,.08);color:var(--fg);border:1px solid var(--border)}
   .btn-danger{background:rgba(255,0,85,.15);color:#ff5588;border:1px solid rgba(255,0,85,.3)}
-  .btn:hover{filter:brightness(1.1)}
   .series-item{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;background:rgba(255,255,255,.02)}
-  .gallery-box{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
-  .g-row{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}
-  .img-preview{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-top:8px;background:#000;border:1px solid var(--border)}
-  .file-row{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}
-  .hint{font-size:12px;color:var(--muted);margin-top:6px}
-  .toast{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#000;padding:12px 20px;border-radius:10px;font-weight:600;display:none;z-index:50;max-width:360px}
-  .toast.err{background:#ff0055;color:#fff}
+  .sub-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border)}
+  .sub-row{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}
+  .img-preview{width:100%;height:105px;object-fit:cover;border-radius:8px;margin-top:8px;background:#000}
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#000;padding:12px 20px;border-radius:10px;font-weight:600;display:none;z-index:50}
 </style>
 </head>
 <body>
 <header>
-  <div><h3>⚙ Painel Admin — FLADRAGON</h3></div>
+  <h3>⚙ Admin Editor — FLADRAGON</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <a class="btn btn-ghost" href="index.html">← Ver Site</a>
     <button class="btn btn-primary" onclick="saveLocal()">💾 Salvar Preview</button>
@@ -55,45 +47,44 @@
 
 <div class="wrap">
   <div class="panel">
-    <h2>1. Cores do Tema</h2>
+    <h2>1. Cores</h2>
     <div class="colors">
-      <div><label>Fundo (bg)</label><input type="color" id="c-bg" /></div>
+      <div><label>Fundo</label><input type="color" id="c-bg" /></div>
       <div><label>Cards</label><input type="color" id="c-card" /></div>
-      <div><label>Cor Primária</label><input type="color" id="c-primary" /></div>
-      <div><label>Cor Destaque (Accent)</label><input type="color" id="c-accent" /></div>
-      <div><label>Cor Secundária</label><input type="color" id="c-secondary" /></div>
+      <div><label>Primária</label><input type="color" id="c-primary" /></div>
+      <div><label>Destaque</label><input type="color" id="c-accent" /></div>
+      <div><label>Secundária</label><input type="color" id="c-secondary" /></div>
     </div>
   </div>
 
   <div class="panel">
-    <h2>2. Marca, Redes & Rodapé</h2>
+    <h2>2. Marca & Redes</h2>
     <div class="grid-2">
-      <div><label>Letra da Logo</label><input type="text" id="b-mark" maxlength="2" /></div>
-      <div><label>Nome Principal</label><input type="text" id="b-prefix" /></div>
-      <div><label>Sufixo Colorido</label><input type="text" id="b-suffix" /></div>
-      <div><label>YouTube (Canal principal)</label><input type="url" id="b-url" placeholder="https://www.youtube.com/@flavinfg" /></div>
-      <div><label>Instagram (opcional)</label><input type="url" id="b-ig" placeholder="https://www.instagram.com/..." /></div>
-      <div><label>TikTok (opcional)</label><input type="url" id="b-tt" placeholder="https://www.tiktok.com/..." /></div>
-      <div><label>X / Twitter (opcional)</label><input type="url" id="b-x" placeholder="https://x.com/..." /></div>
-      <div><label>Descrição do Rodapé</label><input type="text" id="b-fdesc" /></div>
+      <div><label>Letra</label><input type="text" id="b-mark" maxlength="2" /></div>
+      <div><label>Nome</label><input type="text" id="b-prefix" /></div>
+      <div><label>Sufixo</label><input type="text" id="b-suffix" /></div>
+      <div><label>YouTube Canal</label><input type="url" id="b-url" /></div>
+      <div><label>Instagram</label><input type="url" id="b-ig" /></div>
+      <div><label>TikTok</label><input type="url" id="b-tt" /></div>
+      <div><label>X</label><input type="url" id="b-x" /></div>
+      <div><label>Descrição Rodapé</label><input type="text" id="b-fdesc" /></div>
     </div>
   </div>
 
   <div class="panel">
-    <h2>3. Estatísticas do Site</h2>
+    <h2>3. Estatísticas</h2>
     <div class="grid-3">
-      <div><label>Votos da Comunidade</label><input type="text" id="st-votes" placeholder="0" /></div>
-      <div><label>Destaque (ex: 4K)</label><input type="text" id="st-quality" placeholder="4K" /></div>
-      <div><label>Legenda (ex: Render voxel)</label><input type="text" id="st-qlabel" placeholder="Render voxel" /></div>
+      <div><label>Votos</label><input type="text" id="st-votes" /></div>
+      <div><label>Qualidade</label><input type="text" id="st-quality" /></div>
+      <div><label>Legenda</label><input type="text" id="st-qlabel" /></div>
     </div>
   </div>
 
   <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-      <h2 style="margin:0">4. Séries, Destaque (Hero) & Galeria</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="margin:0">4. Séries, Episódios (YouTube) & Galeria</h2>
       <button class="btn btn-accent" onclick="addSeries()">+ Nova Série</button>
     </div>
-    <div class="hint" style="margin-bottom:14px">Dica: suba imagens leves na pasta <code>assets/</code> do GitHub e cole o caminho (ex.: <code>assets/hero-1.jpg</code>) ou importe do PC para compressão automática.</div>
     <div id="series-list"></div>
   </div>
 </div>
@@ -103,97 +94,56 @@
 <script>
   const DEFAULT_DATA = {
     theme: { bg: "#0a0a0b", card: "#121215", primary: "#ff0055", accent: "#00ebff", secondary: "#8b00ff" },
-    brand: {
-      mark: "F", prefix: "FLADRAGON", suffix: "STUDIO",
-      channelUrl: "https://www.youtube.com/@flavinfg",
-      instagramUrl: "", tiktokUrl: "", xUrl: "",
-      footerDesc: "Histórias épicas contadas bloco a bloco. Séries de animação originais em estilo voxel, publicadas episódio a episódio."
-    },
+    brand: { mark: "F", prefix: "FLADRAGON", suffix: "STUDIO", channelUrl: "https://www.youtube.com/@flavinfg", footerDesc: "Séries originais em voxel." },
     stats: { votes: "0", quality: "4K", qualityLabel: "Render voxel" },
-    hero: {
-      title: "Guardiões da Espada Lendária", cat: "Ação", eps: "17 episódios",
-      tagline: "A lâmina escolhe o seu dono. E ela escolheu um aldeão.",
-      synopsis: "Quando a Espada Lendária desperta de mil anos de silêncio, Kael vê o seu mundo ruir.",
-      img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/113424205a15fac44479d813351f0594_generated_8cb90a54.png"
-    },
+    hero: { title: "Guardiões da Espada Lendária", cat: "Ação", eps: "17 episódios", tagline: "", synopsis: "", img: "" },
     series: [
       {
-        id: "1", title: "Guardiões da Espada Lendária", cat: "Ação", status: "Em exibição", eps: 17, accent: "crimson",
-        likes: 0, votes: 0,
-        heroImg: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/113424205a15fac44479d813351f0594_generated_8cb90a54.png",
-        img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/48c182629009b12918f7bded9b52abd2_generated_c95e9595.png",
-        url: "https://www.youtube.com/@flavinfg",
-        tagline: "A lâmina escolhe o seu dono. E ela escolheu um aldeão.",
-        synopsis: "Quando a Espada Lendária desperta de mil anos de silêncio, Kael vê o seu mundo ruir.",
+        id: "1", title: "Guardiões da Espada Lendária", cat: "Ação", status: "Em exibição", eps: 1, accent: "crimson",
+        votes: 0, img: "", heroImg: "", url: "https://www.youtube.com/@flavinfg", tagline: "", synopsis: "",
+        episodes: [{ num: 1, title: "Episódio 01", duration: "10 min", url: "", img: "", desc: "" }],
         gallery: []
       }
     ]
   };
 
   let state = JSON.parse(localStorage.getItem("fladragon_config")) || structuredClone(DEFAULT_DATA);
-  if (!state.stats) state.stats = { votes: "0", quality: "4K", qualityLabel: "Render voxel" };
+  const focusSerieParam = new URLSearchParams(location.search).get("serie");
 
-  function showToast(msg, isError = false) {
+  function toast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.toggle("err", isError);
-    t.style.display = "block";
-    clearTimeout(window.__tt);
-    window.__tt = setTimeout(() => t.style.display = "none", isError ? 4500 : 2800);
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(window.__tt); window.__tt = setTimeout(() => t.style.display = "none", 2600);
   }
 
-  function compressImageFile(file, maxWidth = 1280, quality = 0.76) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error("Erro ao ler o arquivo."));
-      reader.onload = ev => {
-        const img = new Image();
-        img.onerror = () => reject(new Error("Formato não suportado."));
-        img.onload = () => {
-          let w = img.naturalWidth, h = img.naturalHeight;
-          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          let url = canvas.toDataURL("image/webp", quality);
-          if (!url.startsWith("data:image/webp")) url = canvas.toDataURL("image/jpeg", quality);
-          resolve(url);
+  function compressImg(file, maxW = 1000, q = 0.75) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = ev => {
+        const im = new Image();
+        im.onload = () => {
+          let w = im.naturalWidth, h = im.naturalHeight;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(im, 0, 0, w, h);
+          res(c.toDataURL("image/webp", q));
         };
-        img.src = ev.target.result;
+        im.onerror = () => rej(new Error("Imagem inválida"));
+        im.src = ev.target.result;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     });
   }
 
-  async function importToSeries(input, i, field, maxW = 1000) {
-    const file = input.files[0]; if (!file) return;
-    try {
-      const dataUrl = await compressImageFile(file, maxW, 0.76);
-      state.series[i][field] = dataUrl;
-      renderSeries();
-      showToast(`Imagem otimizada (${Math.round((dataUrl.length * 0.75) / 1024)} KB)!`);
-    } catch (e) { showToast(e.message, true); }
-    finally { input.value = ""; }
-  }
-
-  async function importToGallery(input, sIdx, gIdx) {
-    const file = input.files[0]; if (!file) return;
-    try {
-      const dataUrl = await compressImageFile(file, 1000, 0.76);
-      state.series[sIdx].gallery[gIdx].img = dataUrl;
-      renderSeries();
-      showToast(`Imagem adicionada na galeria (${Math.round((dataUrl.length * 0.75) / 1024)} KB)!`);
-    } catch (e) { showToast(e.message, true); }
+  async function onImgFile(input, cb, maxW = 1000) {
+    const f = input.files[0]; if (!f) return;
+    try { cb(await compressImg(f, maxW)); toast("Imagem comprimida!"); }
+    catch(e){ toast(e.message); }
     finally { input.value = ""; }
   }
 
   function fillForm() {
-    document.getElementById("c-bg").value = state.theme.bg;
-    document.getElementById("c-card").value = state.theme.card;
-    document.getElementById("c-primary").value = state.theme.primary;
-    document.getElementById("c-accent").value = state.theme.accent;
-    document.getElementById("c-secondary").value = state.theme.secondary;
-
+    ["bg","card","primary","accent","secondary"].forEach(k => document.getElementById("c-"+k).value = state.theme[k] || DEFAULT_DATA.theme[k]);
     document.getElementById("b-mark").value = state.brand.mark || "F";
     document.getElementById("b-prefix").value = state.brand.prefix || "";
     document.getElementById("b-suffix").value = state.brand.suffix || "";
@@ -202,31 +152,19 @@
     document.getElementById("b-tt").value = state.brand.tiktokUrl || "";
     document.getElementById("b-x").value = state.brand.xUrl || "";
     document.getElementById("b-fdesc").value = state.brand.footerDesc || "";
-
-    document.getElementById("st-votes").value = state.stats.votes || "0";
-    document.getElementById("st-quality").value = state.stats.quality || "4K";
-    document.getElementById("st-qlabel").value = state.stats.qualityLabel || "Render voxel";
-
+    document.getElementById("st-votes").value = state.stats?.votes || "0";
+    document.getElementById("st-quality").value = state.stats?.quality || "4K";
+    document.getElementById("st-qlabel").value = state.stats?.qualityLabel || "Render voxel";
     renderSeries();
   }
 
   function collectForm() {
-    state.theme = {
-      bg: document.getElementById("c-bg").value,
-      card: document.getElementById("c-card").value,
-      primary: document.getElementById("c-primary").value,
-      accent: document.getElementById("c-accent").value,
-      secondary: document.getElementById("c-secondary").value
-    };
+    state.theme = Object.fromEntries(["bg","card","primary","accent","secondary"].map(k => [k, document.getElementById("c-"+k).value]));
     state.brand = {
-      mark: document.getElementById("b-mark").value,
-      prefix: document.getElementById("b-prefix").value,
-      suffix: document.getElementById("b-suffix").value,
-      channelUrl: document.getElementById("b-url").value,
-      instagramUrl: document.getElementById("b-ig").value,
-      tiktokUrl: document.getElementById("b-tt").value,
-      xUrl: document.getElementById("b-x").value,
-      footerDesc: document.getElementById("b-fdesc").value
+      mark: document.getElementById("b-mark").value, prefix: document.getElementById("b-prefix").value,
+      suffix: document.getElementById("b-suffix").value, channelUrl: document.getElementById("b-url").value,
+      instagramUrl: document.getElementById("b-ig").value, tiktokUrl: document.getElementById("b-tt").value,
+      xUrl: document.getElementById("b-x").value, footerDesc: document.getElementById("b-fdesc").value
     };
     state.stats = {
       votes: document.getElementById("st-votes").value,
@@ -236,126 +174,117 @@
   }
 
   function renderSeries() {
-    const container = document.getElementById("series-list");
-    container.innerHTML = "";
+    const wrap = document.getElementById("series-list");
+    wrap.innerHTML = "";
     state.series.forEach((s, i) => {
+      if (!Array.isArray(s.episodes)) s.episodes = [];
       if (!Array.isArray(s.gallery)) s.gallery = [];
-      const gHtml = s.gallery.map((g, gi) => `
-        <div class="g-row">
-          <div class="grid-2">
-            <div><label>Legenda / Título</label><input type="text" value="${g.title||''}" oninput="state.series[${i}].gallery[${gi}].title=this.value" /></div>
-            <div><label>Link de redirecionamento</label><input type="url" value="${g.link||''}" placeholder="https://www.youtube.com/watch?v=..." oninput="state.series[${i}].gallery[${gi}].link=this.value" /></div>
+
+      const epsHtml = s.episodes.map((ep, ei) => `
+        <div class="sub-row">
+          <div class="grid-3">
+            <div><label>Nº EP</label><input type="number" value="${ep.num ?? ei+1}" oninput="state.series[${i}].episodes[${ei}].num=Number(this.value)" /></div>
+            <div><label>Título</label><input type="text" value="${ep.title||''}" oninput="state.series[${i}].episodes[${ei}].title=this.value" /></div>
+            <div><label>Duração</label><input type="text" value="${ep.duration||''}" placeholder="12 min" oninput="state.series[${i}].episodes[${ei}].duration=this.value" /></div>
           </div>
-          <div style="margin-top:8px">
-            <label>Imagem da galeria (URL, assets/... ou importar)</label>
-            <input type="text" value="${g.img||''}" oninput="state.series[${i}].gallery[${gi}].img=this.value" />
-            <div class="file-row">
-              <input type="file" accept="image/*" onchange="importToGallery(this, ${i}, ${gi})" />
-              <button class="btn btn-danger" onclick="removeGalleryItem(${i}, ${gi})">Remover foto</button>
-            </div>
-            ${g.img ? `<img class="img-preview" src="${g.img}" alt="Galeria" />` : ""}
+          <div class="grid-2" style="margin-top:8px">
+            <div><label>Link YouTube do episódio</label><input type="url" value="${ep.url||''}" placeholder="https://youtu.be/..." oninput="state.series[${i}].episodes[${ei}].url=this.value" /></div>
+            <div><label>Thumb (URL / assets)</label><input type="text" value="${ep.img||''}" oninput="state.series[${i}].episodes[${ei}].img=this.value" /></div>
+          </div>
+          <div style="margin-top:8px"><label>Sinopse do episódio</label><textarea oninput="state.series[${i}].episodes[${ei}].desc=this.value">${ep.desc||''}</textarea></div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <input type="file" accept="image/*" onchange="onImgFile(this, u=>{state.series[${i}].episodes[${ei}].img=u;renderSeries();}, 800)" />
+            <button class="btn btn-danger" onclick="state.series[${i}].episodes.splice(${ei},1);renderSeries()">Remover EP</button>
+          </div>
+        </div>
+      `).join("");
+
+      const galHtml = s.gallery.map((g, gi) => `
+        <div class="sub-row">
+          <div class="grid-2">
+            <div><label>Legenda</label><input type="text" value="${g.title||''}" oninput="state.series[${i}].gallery[${gi}].title=this.value" /></div>
+            <div><label>Link</label><input type="url" value="${g.link||''}" oninput="state.series[${i}].gallery[${gi}].link=this.value" /></div>
+          </div>
+          <div style="margin-top:8px"><label>Imagem</label><input type="text" value="${g.img||''}" oninput="state.series[${i}].gallery[${gi}].img=this.value" /></div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <input type="file" accept="image/*" onchange="onImgFile(this, u=>{state.series[${i}].gallery[${gi}].img=u;renderSeries();}, 900)" />
+            <button class="btn btn-danger" onclick="state.series[${i}].gallery.splice(${gi},1);renderSeries()">Remover foto</button>
           </div>
         </div>
       `).join("");
 
       const div = document.createElement("div");
       div.className = "series-item";
+      if (focusSerieParam && String(s.id) === String(focusSerieParam)) div.style.borderColor = "var(--accent)";
       div.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h4>Série ${i + 1}: ${s.title || "Sem título"}</h4>
-          <button class="btn btn-danger" onclick="removeSeries(${i})">Excluir Série</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <h4>${i+1}. ${s.title || "Série"}</h4>
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-ghost" href="index.html#serie-${encodeURIComponent(s.id)}">▶ Abrir Exibição</a>
+            <button class="btn btn-danger" onclick="state.series.splice(${i},1);renderSeries()">Excluir</button>
+          </div>
         </div>
         <div class="grid-2">
           <div><label>Título</label><input type="text" value="${s.title||''}" oninput="state.series[${i}].title=this.value" /></div>
           <div><label>Categoria</label><input type="text" value="${s.cat||''}" oninput="state.series[${i}].cat=this.value" /></div>
           <div><label>Status</label><input type="text" value="${s.status||''}" oninput="state.series[${i}].status=this.value" /></div>
-          <div><label>Episódios</label><input type="number" value="${s.eps??0}" oninput="state.series[${i}].eps=Number(this.value)" /></div>
-          <div>
-            <label>Cor do Card</label>
-            <select onchange="state.series[${i}].accent=this.value">
-              <option value="crimson" ${s.accent==="crimson"?"selected":""}>Vermelho (Primary)</option>
-              <option value="blue" ${s.accent==="blue"?"selected":""}>Ciano (Accent)</option>
-              <option value="purple" ${s.accent==="purple"?"selected":""}>Roxo (Secondary)</option>
-            </select>
-          </div>
-          <div><label>Link do YouTube (vídeo ou playlist)</label><input type="url" value="${s.url||''}" placeholder="https://www.youtube.com/playlist?list=..." oninput="state.series[${i}].url=this.value" /></div>
-          <div><label>Curtidas (Hero / Card)</label><input type="number" value="${s.likes??0}" oninput="state.series[${i}].likes=Number(this.value)" /></div>
-          <div><label>Votos (Hero / Card)</label><input type="number" value="${s.votes??0}" oninput="state.series[${i}].votes=Number(this.value)" /></div>
-          <div style="grid-column:1/-1"><label>Frase de efeito (Hero)</label><input type="text" value="${s.tagline||''}" oninput="state.series[${i}].tagline=this.value" /></div>
-          <div style="grid-column:1/-1"><label>Sinopse (Hero)</label><textarea oninput="state.series[${i}].synopsis=this.value">${s.synopsis||''}</textarea></div>
+          <div><label>Link YouTube padrão</label><input type="url" value="${s.url||''}" oninput="state.series[${i}].url=this.value" /></div>
+          <div><label>Capa Card (URL / assets)</label><input type="text" value="${s.img||''}" oninput="state.series[${i}].img=this.value" /></div>
+          <div><label>Imagem Destaque Hero (URL / assets)</label><input type="text" value="${s.heroImg||''}" oninput="state.series[${i}].heroImg=this.value" /></div>
+          <div><label>Frase de efeito</label><input type="text" value="${s.tagline||''}" oninput="state.series[${i}].tagline=this.value" /></div>
+          <div><label>Votos</label><input type="number" value="${s.votes??0}" oninput="state.series[${i}].votes=Number(this.value)" /></div>
         </div>
-
-        <div class="grid-2" style="margin-top:12px">
-          <div>
-            <label>Capa do Card (URL, assets/... ou importar)</label>
-            <input type="text" value="${s.img||''}" oninput="state.series[${i}].img=this.value" />
-            <div class="file-row"><input type="file" accept="image/*" onchange="importToSeries(this, ${i}, 'img', 900)" /></div>
-            ${s.img ? `<img class="img-preview" src="${s.img}" alt="Capa" />` : ""}
-          </div>
-          <div>
-            <label>Imagem do Destaque / Hero (opcional, maior)</label>
-            <input type="text" value="${s.heroImg||''}" placeholder="Deixe vazio para usar a capa" oninput="state.series[${i}].heroImg=this.value" />
-            <div class="file-row"><input type="file" accept="image/*" onchange="importToSeries(this, ${i}, 'heroImg', 1600)" /></div>
-            ${s.heroImg ? `<img class="img-preview" src="${s.heroImg}" alt="Hero" />` : ""}
-          </div>
+        <div style="margin-top:8px"><label>Sinopse</label><textarea oninput="state.series[${i}].synopsis=this.value">${s.synopsis||''}</textarea></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <label>Importar Capa: <input type="file" accept="image/*" onchange="onImgFile(this, u=>{state.series[${i}].img=u;renderSeries();}, 900)" /></label>
+          <label>Importar Hero: <input type="file" accept="image/*" onchange="onImgFile(this, u=>{state.series[${i}].heroImg=u;renderSeries();}, 1400)" /></label>
         </div>
-
-        <div class="gallery-box">
+        <div class="sub-box">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <h4 style="font-size:14px;color:var(--accent)">Galeria desta série (${s.gallery.length} itens)</h4>
-            <button class="btn btn-ghost" onclick="addGalleryItem(${i})">+ Adicionar foto</button>
+            <h4>Episódios (${s.episodes.length})</h4>
+            <button class="btn btn-accent" onclick="state.series[${i}].episodes.push({num:state.series[${i}].episodes.length+1,title:'Novo Episódio',duration:'',url:'',img:'',desc:''});renderSeries()">+ Episódio</button>
           </div>
-          ${gHtml}
+          ${epsHtml}
+        </div>
+        <div class="sub-box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h4>Galeria (${s.gallery.length})</h4>
+            <button class="btn btn-ghost" onclick="state.series[${i}].gallery.push({title:'Nova arte',img:'',link:''});renderSeries()">+ Foto</button>
+          </div>
+          ${galHtml}
         </div>
       `;
-      container.appendChild(div);
+      wrap.appendChild(div);
     });
   }
 
   function addSeries() {
     state.series.push({
       id: String(Date.now()), title: "Nova Série", cat: "Ação", status: "Em produção",
-      eps: 1, accent: "crimson", likes: 0, votes: 0, img: "", heroImg: "",
-      url: "https://www.youtube.com/@flavinfg", tagline: "", synopsis: "", gallery: []
+      eps: 1, accent: "crimson", votes: 0, img: "", heroImg: "", url: "", tagline: "", synopsis: "",
+      episodes: [{ num: 1, title: "Episódio 01", duration: "", url: "", img: "", desc: "" }], gallery: []
     });
     renderSeries();
   }
 
-  function removeSeries(i) { state.series.splice(i, 1); renderSeries(); }
-  function addGalleryItem(sIdx) {
-    if (!Array.isArray(state.series[sIdx].gallery)) state.series[sIdx].gallery = [];
-    state.series[sIdx].gallery.push({ title: "Nova arte", img: "", link: "" });
-    renderSeries();
-  }
-  function removeGalleryItem(sIdx, gIdx) { state.series[sIdx].gallery.splice(gIdx, 1); renderSeries(); }
-
   function saveLocal() {
     collectForm();
-    const json = JSON.stringify(state);
-    try {
-      localStorage.setItem("fladragon_config", json);
-      showToast(`Preview salvo (${Math.round(json.length / 1024)} KB)!`);
-    } catch (e) {
-      showToast("Limite do navegador atingido! Suba imagens na pasta assets/ do GitHub.", true);
-    }
+    try { localStorage.setItem("fladragon_config", JSON.stringify(state)); toast("Preview salvo!"); }
+    catch(e) { toast("Limite do navegador atingido — use imagens na pasta assets/."); }
   }
 
   function exportJson() {
     collectForm();
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "config.json";
-    a.click();
-    showToast("config.json baixado! Suba ele no seu GitHub.");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+    a.download = "config.json"; a.click();
+    toast("config.json exportado!");
   }
 
   function resetAll() {
-    if (!confirm("Restaurar configurações originais?")) return;
+    if (!confirm("Restaurar padrão?")) return;
     localStorage.removeItem("fladragon_config");
-    state = structuredClone(DEFAULT_DATA);
-    fillForm();
-    showToast("Restaurado!");
+    state = structuredClone(DEFAULT_DATA); fillForm();
   }
 
   fillForm();

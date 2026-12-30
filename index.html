@@ -88,7 +88,6 @@
   .counts span{display:inline-flex;align-items:center;gap:6px}
   .dot-primary{color:var(--primary)} .dot-accent{color:var(--accent)}
 
-  /* CSS do carrossel */
   .hero-controls{
     position:absolute;inset:0;pointer-events:none;z-index:4;
     display:flex;align-items:center;justify-content:space-between;padding:0 16px;
@@ -100,21 +99,11 @@
     display:grid;place-items:center;transition:.2s;
   }
   .hero-arrow:hover{border-color:var(--accent);background:rgba(18,18,21,.85)}
-  .hero-dots{
-    position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;
-  }
-  .hero-dot{
-    width:28px;height:5px;border:none;border-radius:999px;padding:0;cursor:pointer;
-    background:rgba(255,255,255,.25);transition:.25s;
-  }
+  .hero-dots{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .hero-dot{width:28px;height:5px;border:none;border-radius:999px;padding:0;cursor:pointer;background:rgba(255,255,255,.25);transition:.25s}
   .hero-dot.active{width:46px;background:var(--primary)}
-  .hero-progress{
-    position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(255,255,255,.12);
-  }
-  .hero-progress > i{
-    display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));
-    transition:width linear;
-  }
+  .hero-progress{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(255,255,255,.12)}
+  .hero-progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width linear}
 
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-24px}
   @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -122,8 +111,8 @@
   .stat b{font-family:var(--font-heading);font-size:24px;display:block}
   .stat span{display:block;margin-top:4px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
 
-  section.catalog{padding:64px 0}
-  @media(min-width:1024px){section.catalog{padding:96px 0}}
+  section.catalog, section.gallery-sec{padding:64px 0}
+  @media(min-width:1024px){section.catalog{padding:96px 0 48px} section.gallery-sec{padding:48px 0 96px}}
   .catalog-head{display:flex;flex-direction:column;gap:24px}
   @media(min-width:1024px){.catalog-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
   .eyebrow{font-family:var(--font-heading);font-size:12px;text-transform:uppercase;letter-spacing:.24em;color:var(--primary);margin:0}
@@ -151,14 +140,14 @@
   @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
   .card{
-    position:relative;display:block;overflow:hidden;border-radius:16px;border:1px solid var(--border);
+    position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid var(--border);
     background:var(--card);transition:transform .5s,border-color .5s,box-shadow .5s;
   }
   .card:hover{transform:translateY(-6px)}
   .card[data-accent=crimson]:hover{border-color:color-mix(in srgb, var(--primary) 60%, transparent);box-shadow:0 30px 80px -30px color-mix(in srgb, var(--primary) 90%, transparent)}
   .card[data-accent=blue]:hover{border-color:color-mix(in srgb, var(--accent) 60%, transparent);box-shadow:0 30px 80px -30px color-mix(in srgb, var(--accent) 85%, transparent)}
   .card[data-accent=purple]:hover{border-color:color-mix(in srgb, var(--secondary) 60%, transparent);box-shadow:0 30px 80px -30px color-mix(in srgb, var(--secondary) 85%, transparent)}
-  .card .shot{position:relative;aspect-ratio:16/9;overflow:hidden}
+  .card .shot{position:relative;aspect-ratio:16/9;overflow:hidden;display:block}
   .card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
   .card:hover .shot img{transform:scale(1.06)}
   .card .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent)}
@@ -168,21 +157,45 @@
   .tag.status i{width:6px;height:6px;border-radius:999px;display:inline-block}
   .card .play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
   .card .play span{
-    width:48px;height:48px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.1);
+    width:48px;height:48px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.15);
     backdrop-filter:blur(8px);opacity:0;transform:scale(.9);transition:.3s;
   }
   .card:hover .play span{opacity:1;transform:scale(1)}
   .card .figs{position:absolute;left:0;right:0;bottom:0;display:flex;gap:16px;padding:0 16px 12px;font-size:12px;font-weight:500;color:var(--muted);z-index:2}
   .card .figs span{display:inline-flex;align-items:center;gap:6px}
-  .card .body{padding:16px}
+  .card .body{padding:16px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:12px}
   .card h3{font-size:16px;font-weight:600;line-height:1.35}
   .card .eps{margin:6px 0 0;font-size:12px;font-weight:500}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .card-actions .btn{padding:6px 12px;font-size:12px}
   .crimson-text{color:var(--primary)} .blue-text{color:var(--accent)} .purple-text{color:var(--secondary)}
-  .empty{margin-top:56px;border:1px solid var(--border);background:rgba(18,18,21,.6);border-radius:16px;padding:56px 24px;text-align:center}
+  .empty{margin-top:40px;border:1px solid var(--border);background:rgba(18,18,21,.6);border-radius:16px;padding:48px 24px;text-align:center}
   .empty b{font-family:var(--font-heading);font-size:18px}
   .empty p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 
-  footer.site{margin-top:96px;border-top:1px solid var(--border);background:rgba(0,0,0,.4)}
+  /* Aba de Galeria por série */
+  .gallery-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .gallery-tab{
+    padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);
+    color:var(--muted);font-family:var(--font-heading);font-size:13px;font-weight:600;cursor:pointer;transition:.2s;
+  }
+  .gallery-tab:hover{color:var(--fg);background:rgba(255,255,255,.09)}
+  .gallery-tab.active{background:var(--accent);color:#000;border-color:var(--accent)}
+  .gallery-grid{display:grid;gap:20px;margin-top:28px;grid-template-columns:1fr}
+  @media(min-width:640px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+  .g-card{
+    position:relative;display:block;overflow:hidden;border-radius:16px;border:1px solid var(--border);
+    background:var(--card);transition:transform .35s,border-color .35s;
+  }
+  .g-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .g-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+  .g-card:hover img{transform:scale(1.05)}
+  .g-meta{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .g-meta b{font-family:var(--font-heading);font-size:14px}
+  .g-meta span{font-size:12px;color:var(--accent);white-space:nowrap}
+
+  footer.site{margin-top:64px;border-top:1px solid var(--border);background:rgba(0,0,0,.4)}
   .foot-grid{display:grid;gap:40px;padding:56px 0}
   @media(min-width:768px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
   .foot-brand{font-family:var(--font-heading);font-size:24px;font-weight:700}
@@ -192,7 +205,6 @@
   .foot-links{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
   .foot-links a{color:var(--muted);transition:.2s}
   .foot-links a:hover{color:var(--fg)}
-  .foot-links a small{color:rgba(164,164,177,.6);font-size:12px}
   .foot-bottom{border-top:1px solid rgba(255,255,255,.05);padding:24px 0;text-align:center;font-size:12px;color:var(--muted)}
 
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -212,11 +224,12 @@
     <nav class="main">
       <a href="#topo">Início</a>
       <a href="#catalogo">Catálogo</a>
-      <a href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer" id="nav-channel">Canal</a>
+      <a href="#galeria">Galeria</a>
+      <a href="https://www.youtube.com/@flavinfg" target="_blank" rel="noreferrer" id="nav-channel">Canal</a>
       <a href="admin.html" style="color:var(--accent)">⚙ Admin</a>
     </nav>
     <div class="actions">
-      <a class="btn btn-ghost hide-sm" href="https://www.youtube.com/@voxelverse?sub_confirmation=1" target="_blank" rel="noreferrer" id="btn-sub">Subscrever</a>
+      <a class="btn btn-ghost hide-sm" href="https://www.youtube.com/@flavinfg?sub_confirmation=1" target="_blank" rel="noreferrer" id="btn-sub">Subscrever</a>
       <a class="btn btn-ghost" href="#catalogo">Ver séries</a>
     </div>
   </div>
@@ -236,21 +249,19 @@
         </div>
         <h1 id="hero-title">Guardiões da Espada Lendária</h1>
         <p class="tagline" id="hero-tagline">A lâmina escolhe o seu dono. E ela escolheu um aldeão.</p>
-        <p class="synopsis" id="hero-synopsis">Quando a Espada Lendária desperta de mil anos de silêncio, Kael — um ferreiro sem nome — vê o seu mundo de pedra ruir. Caçado por ordens antigas e pelos exércitos do Eclipse, ele terá de aprender a empunhar um poder que não compreende antes que o reino de Vharen desapareça.</p>
+        <p class="synopsis" id="hero-synopsis">Quando a Espada Lendária desperta de mil anos de silêncio, Kael — um ferreiro sem nome — vê o seu mundo de pedra ruir.</p>
         <div class="cta">
-          <a class="btn btn-primary btn-lg" id="hero-btn" href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer">&#9654; Assistir agora</a>
-          <a class="btn btn-ghost btn-lg" href="#catalogo">Ver episódios</a>
+          <a class="btn btn-primary btn-lg" id="hero-btn" href="https://www.youtube.com/@flavinfg" target="_blank" rel="noreferrer">&#9654; Assistir agora</a>
+          <a class="btn btn-ghost btn-lg" id="hero-gallery-btn" href="#galeria">Ver galeria</a>
           <div class="counts">
-            <span><span class="dot-primary">&#9829;</span> 0</span>
-            <span><span class="dot-accent">&#9733;</span> 0 votos</span>
+            <span><span class="dot-primary">&#9829;</span> <span id="hero-likes">0</span></span>
+            <span><span class="dot-accent">&#9733;</span> <span id="hero-votes">0</span> votos</span>
           </div>
         </div>
-        <!-- Indicadores do carrossel -->
         <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Séries em destaque"></div>
       </div>
     </div>
-    <!-- Controles e barra de progresso do carrossel -->
-    <div class="hero-controls" aria-hidden="false">
+    <div class="hero-controls">
       <button class="hero-arrow" type="button" id="hero-prev" aria-label="Série anterior">&#8249;</button>
       <button class="hero-arrow" type="button" id="hero-next" aria-label="Próxima série">&#8250;</button>
     </div>
@@ -261,8 +272,8 @@
     <div class="stats">
       <div class="stat"><b id="stat-series">4</b><span>Séries originais</span></div>
       <div class="stat"><b id="stat-eps">28</b><span>Episódios</span></div>
-      <div class="stat"><b>0</b><span>Votos da comunidade</span></div>
-      <div class="stat"><b>4K</b><span>Render voxel</span></div>
+      <div class="stat"><b id="stat-votes">0</b><span>Votos da comunidade</span></div>
+      <div class="stat"><b id="stat-quality">4K</b><span id="stat-quality-label">Render voxel</span></div>
     </div>
   </div>
 
@@ -272,7 +283,7 @@
         <div>
           <p class="eyebrow">Catálogo</p>
           <h2 id="cat-heading">Séries do universo voxel</h2>
-          <p class="lead" id="cat-lead">Animação de blocos com peso de cinema — batalhas de espadas, dragões e impérios esquecidos.</p>
+          <p class="lead" id="cat-lead">Clique em qualquer série para assistir no YouTube ou explore a galeria abaixo.</p>
         </div>
         <div class="controls">
           <div class="field">
@@ -295,7 +306,26 @@
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden>
         <b>Nada encontrado</b>
-        <p>Tenta outro termo ou limpa os filtros.</p>
+        <p>Tente outro termo ou limpe os filtros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aba de Galeria por série -->
+  <section class="gallery-sec" id="galeria">
+    <div class="wrap">
+      <div class="catalog-head">
+        <div>
+          <p class="eyebrow">Galeria</p>
+          <h2>Artes e episódios por série</h2>
+          <p class="lead">Selecione uma série para ver a galeria. Clique em qualquer imagem para abrir o link correspondente.</p>
+        </div>
+      </div>
+      <div class="gallery-tabs" id="gallery-tabs" role="tablist"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="empty" id="gallery-empty" hidden>
+        <b>Nenhuma imagem na galeria ainda</b>
+        <p>Adicione imagens para esta série no painel Admin.</p>
       </div>
     </div>
   </section>
@@ -306,45 +336,75 @@
     <div class="foot-grid">
       <div>
         <p class="foot-brand"><span id="foot-prefix">FLADRAGON</span><span id="foot-suffix">STUDIO</span></p>
-        <p>Histórias épicas contadas bloco a bloco. Séries de animação originais em estilo voxel, publicadas episódio a episódio.</p>
+        <p id="foot-desc">Histórias épicas contadas bloco a bloco. Séries de animação originais em estilo voxel, publicadas episódio a episódio.</p>
       </div>
       <div>
         <p class="foot-title">Navegar</p>
         <div class="foot-links">
-          <a href="#catalogo">Catálogo</a>
           <a href="#topo">Início</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#galeria">Galeria</a>
           <a href="admin.html">Painel Admin</a>
         </div>
       </div>
       <div>
-        <p class="foot-title">Canal</p>
-        <div class="foot-links">
-          <a href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer">YouTube</a>
-          <a href="https://www.instagram.com/voxelverse" target="_blank" rel="noreferrer">Instagram</a>
-        </div>
+        <p class="foot-title">Redes</p>
+        <div class="foot-links" id="foot-socials"></div>
       </div>
     </div>
-    <div class="foot-bottom">© 2026 FLADRAGON STUDIO. Todas as séries e personagens são obras originais.</div>
+    <div class="foot-bottom" id="foot-copy">© 2026 FLADRAGON STUDIO. Todas as séries e personagens são obras originais.</div>
   </div>
 </footer>
 
 <script>
   const DEFAULT_DATA = {
     theme: { bg: "#0a0a0b", card: "#121215", primary: "#ff0055", accent: "#00ebff", secondary: "#8b00ff" },
-    brand: { mark: "F", prefix: "FLADRAGON", suffix: "STUDIO", channelUrl: "https://www.youtube.com/@voxelverse" },
+    brand: {
+      mark: "F", prefix: "FLADRAGON", suffix: "STUDIO",
+      channelUrl: "https://www.youtube.com/@flavinfg",
+      instagramUrl: "", tiktokUrl: "", xUrl: "",
+      footerDesc: "Histórias épicas contadas bloco a bloco. Séries de animação originais em estilo voxel, publicadas episódio a episódio."
+    },
+    stats: { votes: "0", quality: "4K", qualityLabel: "Render voxel" },
     hero: {
       title: "Guardiões da Espada Lendária",
       cat: "Ação",
       eps: "17 episódios",
       tagline: "A lâmina escolhe o seu dono. E ela escolheu um aldeão.",
-      synopsis: "Quando a Espada Lendária desperta de mil anos de silêncio, Kael — um ferreiro sem nome — vê o seu mundo de pedra ruir. Caçado por ordens antigas e pelos exércitos do Eclipse, ele terá de aprender a empunhar um poder que não compreende antes que o reino de Vharen desapareça.",
+      synopsis: "Quando a Espada Lendária desperta de mil anos de silêncio, Kael — um ferreiro sem nome — vê o seu mundo de pedra ruir.",
       img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/113424205a15fac44479d813351f0594_generated_8cb90a54.png"
     },
     series: [
-      { id: "1", title: "Guardiões da Espada Lendária", cat: "Ação", status: "Em exibição", eps: 17, accent: "crimson", img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/48c182629009b12918f7bded9b52abd2_generated_c95e9595.png", url: "#catalogo" },
-      { id: "2", title: "Dragão Carmesim — Viagem a Tokyo", cat: "Aventura", status: "Em exibição", eps: 6, accent: "blue", img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/fc189bbd93df82e4a52cbcf458989384_generated_f8e2491f.png", url: "#catalogo" },
-      { id: "3", title: "Guardiões da Espada Lendária: O Imperador do Eclipse", cat: "Fantasia sombria", status: "Em produção", eps: 3, accent: "purple", img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/5874f10aef21151238d86b0a9bc0f1ff_generated_cc565ccb.png", url: "#catalogo" },
-      { id: "4", title: "Raposa Solitária", cat: "Drama", status: "Concluída", eps: 2, accent: "blue", img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/b4f7752e560f162dd520377c6b443f2f_generated_7d1ee350.png", url: "#catalogo" }
+      {
+        id: "1", title: "Guardiões da Espada Lendária", cat: "Ação", status: "Em exibição", eps: 17, accent: "crimson",
+        likes: 0, votes: 0,
+        heroImg: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/113424205a15fac44479d813351f0594_generated_8cb90a54.png",
+        img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/48c182629009b12918f7bded9b52abd2_generated_c95e9595.png",
+        url: "https://www.youtube.com/@flavinfg",
+        tagline: "A lâmina escolhe o seu dono. E ela escolheu um aldeão.",
+        synopsis: "Quando a Espada Lendária desperta de mil anos de silêncio, Kael vê o seu mundo ruir.",
+        gallery: [
+          { title: "Cena 01 — O Despertar", img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/48c182629009b12918f7bded9b52abd2_generated_c95e9595.png", link: "https://www.youtube.com/@flavinfg" }
+        ]
+      },
+      {
+        id: "2", title: "Dragão Carmesim — Viagem a Tokyo", cat: "Aventura", status: "Em exibição", eps: 6, accent: "blue",
+        likes: 0, votes: 0, heroImg: "",
+        img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/fc189bbd93df82e4a52cbcf458989384_generated_f8e2491f.png",
+        url: "https://www.youtube.com/@flavinfg", tagline: "Uma cidade de neon. Um dragão que não devia existir.", synopsis: "", gallery: []
+      },
+      {
+        id: "3", title: "Guardiões da Espada Lendária: O Imperador do Eclipse", cat: "Fantasia sombria", status: "Em produção", eps: 3, accent: "purple",
+        likes: 0, votes: 0, heroImg: "",
+        img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/5874f10aef21151238d86b0a9bc0f1ff_generated_cc565ccb.png",
+        url: "https://www.youtube.com/@flavinfg", tagline: "A coroa foi forjada na sombra da espada.", synopsis: "", gallery: []
+      },
+      {
+        id: "4", title: "Raposa Solitária", cat: "Drama", status: "Concluída", eps: 2, accent: "blue",
+        likes: 0, votes: 0, heroImg: "",
+        img: "https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/b4f7752e560f162dd520377c6b443f2f_generated_7d1ee350.png",
+        url: "https://www.youtube.com/@flavinfg", tagline: "Nem todos os heróis voltam para casa.", synopsis: "", gallery: []
+      }
     ]
   };
 
@@ -368,55 +428,118 @@
     r.setProperty("--accent", cfg.theme.accent);
     r.setProperty("--secondary", cfg.theme.secondary);
 
+    const channelUrl = cfg.brand.channelUrl || "https://www.youtube.com/@flavinfg";
     document.getElementById("brand-mark").textContent = cfg.brand.mark;
     document.getElementById("brand-prefix").textContent = cfg.brand.prefix;
     document.getElementById("brand-suffix").textContent = cfg.brand.suffix;
     document.getElementById("foot-prefix").textContent = cfg.brand.prefix;
     document.getElementById("foot-suffix").textContent = cfg.brand.suffix;
-    document.getElementById("nav-channel").href = cfg.brand.channelUrl;
-    document.getElementById("btn-sub").href = cfg.brand.channelUrl + "?sub_confirmation=1";
+    document.getElementById("foot-desc").textContent = cfg.brand.footerDesc || DEFAULT_DATA.brand.footerDesc;
+    document.getElementById("foot-copy").textContent = `© 2026 ${cfg.brand.prefix} ${cfg.brand.suffix}. Todas as séries e personagens são obras originais.`;
+    document.getElementById("nav-channel").href = channelUrl;
+    document.getElementById("btn-sub").href = channelUrl.includes("?") ? channelUrl : channelUrl + "?sub_confirmation=1";
 
-    /* JS do carrossel no Hero */
+    // Redes no rodapé
+    const socials = document.getElementById("foot-socials");
+    const socialList = [
+      { label: "YouTube", url: channelUrl },
+      { label: "Instagram", url: cfg.brand.instagramUrl },
+      { label: "TikTok", url: cfg.brand.tiktokUrl },
+      { label: "X / Twitter", url: cfg.brand.xUrl }
+    ].filter(s => s.url);
+    socials.innerHTML = socialList.map(s => `<a href="${s.url}" target="_blank" rel="noreferrer">${s.label}</a>`).join("");
+
+    // Estatísticas
+    const seriesList = cfg.series || [];
+    const totalEps = seriesList.reduce((sum, item) => sum + Number(item.eps || 0), 0);
+    document.getElementById("stat-series").textContent = seriesList.length;
+    document.getElementById("stat-eps").textContent = totalEps;
+    document.getElementById("stat-votes").textContent = (cfg.stats && cfg.stats.votes) || "0";
+    document.getElementById("stat-quality").textContent = (cfg.stats && cfg.stats.quality) || "4K";
+    document.getElementById("stat-quality-label").textContent = (cfg.stats && cfg.stats.qualityLabel) || "Render voxel";
+
+    // Galeria por série
+    const galleryTabs = document.getElementById("gallery-tabs");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const galleryEmpty = document.getElementById("gallery-empty");
+    let activeGalleryId = seriesList[0] ? seriesList[0].id : null;
+
+    function renderGallery(seriesId) {
+      activeGalleryId = seriesId;
+      Array.from(galleryTabs.children).forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sid === seriesId);
+      });
+      const serie = seriesList.find(x => x.id === seriesId);
+      const items = (serie && Array.isArray(serie.gallery)) ? serie.gallery : [];
+      galleryGrid.innerHTML = "";
+      items.forEach(g => {
+        const a = document.createElement("a");
+        a.className = "g-card";
+        a.href = g.link || (serie && serie.url) || channelUrl;
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.innerHTML = `
+          <img src="${g.img}" alt="${g.title || 'Imagem da galeria'}" />
+          <div class="g-meta">
+            <b>${g.title || (serie ? serie.title : 'Ver arte')}</b>
+            <span>Abrir link ↗</span>
+          </div>
+        `;
+        galleryGrid.appendChild(a);
+      });
+      galleryEmpty.hidden = items.length !== 0;
+    }
+
+    galleryTabs.innerHTML = "";
+    seriesList.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gallery-tab";
+      b.dataset.sid = item.id;
+      b.textContent = item.title;
+      b.onclick = () => renderGallery(item.id);
+      galleryTabs.appendChild(b);
+    });
+    if (activeGalleryId) renderGallery(activeGalleryId);
+
+    // Carrossel Hero (usa heroImg personalizado se existir, senão usa img)
     const heroSection = document.querySelector(".hero");
     const dotsWrap = document.getElementById("hero-dots");
     const barEl = document.getElementById("hero-bar");
     const prevBtn = document.getElementById("hero-prev");
     const nextBtn = document.getElementById("hero-next");
 
-    const slides = (cfg.series && cfg.series.length)
-      ? cfg.series.map((item, idx) => ({
+    const slides = seriesList.length
+      ? seriesList.map((item, idx) => ({
+          id: item.id,
           title: item.title,
           cat: item.cat || cfg.hero.cat,
           eps: `${item.eps ?? 0} episódios`,
           tagline: item.tagline || (idx === 0 ? cfg.hero.tagline : `Status: ${item.status || "Em exibição"}`),
           synopsis: item.synopsis || (idx === 0 ? cfg.hero.synopsis : `${item.title} — série original do catálogo em estilo voxel.`),
-          img: item.img || cfg.hero.img,
-          url: item.url && item.url !== "#catalogo" ? item.url : cfg.brand.channelUrl
+          img: item.heroImg || item.img || cfg.hero.img,
+          url: (item.url && item.url !== "#catalogo") ? item.url : channelUrl,
+          likes: item.likes ?? 0,
+          votes: item.votes ?? 0
         }))
-      : [cfg.hero];
+      : [{ ...cfg.hero, id: null, url: channelUrl, likes: 0, votes: 0 }];
 
     const INTERVAL_MS = 5500;
-    let current = 0;
-    let timer = null;
-    let paused = false;
+    let current = 0, timer = null, paused = false;
 
     function startProgress() {
-      if (!barEl) return;
       barEl.style.transition = "none";
       barEl.style.width = "0%";
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (paused || slides.length <= 1) return;
-          barEl.style.transition = `width ${INTERVAL_MS}ms linear`;
-          barEl.style.width = "100%";
-        });
-      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (paused || slides.length <= 1) return;
+        barEl.style.transition = `width ${INTERVAL_MS}ms linear`;
+        barEl.style.width = "100%";
+      }));
     }
 
     function renderHero(index) {
       current = (index + slides.length) % slides.length;
       const slide = slides[current];
-
       heroSection.classList.add("is-switching");
       setTimeout(() => {
         document.getElementById("hero-title").textContent = slide.title;
@@ -426,23 +549,21 @@
         document.getElementById("hero-synopsis").textContent = slide.synopsis;
         document.getElementById("hero-img").src = slide.img;
         document.getElementById("hero-btn").href = slide.url;
-
-        Array.from(dotsWrap.children).forEach((dot, i) => {
-          dot.classList.toggle("active", i === current);
-          dot.setAttribute("aria-selected", i === current ? "true" : "false");
-        });
+        document.getElementById("hero-likes").textContent = slide.likes;
+        document.getElementById("hero-votes").textContent = slide.votes;
+        document.getElementById("hero-gallery-btn").onclick = () => {
+          if (slide.id) renderGallery(slide.id);
+        };
+        Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === current));
         heroSection.classList.remove("is-switching");
       }, 160);
-
       startProgress();
     }
 
     function resetTimer() {
       clearInterval(timer);
       if (slides.length <= 1) return;
-      timer = setInterval(() => {
-        if (!paused) renderHero(current + 1);
-      }, INTERVAL_MS);
+      timer = setInterval(() => { if (!paused) renderHero(current + 1); }, INTERVAL_MS);
     }
 
     dotsWrap.innerHTML = "";
@@ -451,28 +572,21 @@
       btn.type = "button";
       btn.className = "hero-dot" + (i === 0 ? " active" : "");
       btn.title = s.title;
-      btn.setAttribute("role", "tab");
-      btn.addEventListener("click", () => { renderHero(i); resetTimer(); });
+      btn.onclick = () => { renderHero(i); resetTimer(); };
       dotsWrap.appendChild(btn);
     });
-
     prevBtn.style.display = nextBtn.style.display = slides.length > 1 ? "grid" : "none";
     prevBtn.onclick = () => { renderHero(current - 1); resetTimer(); };
     nextBtn.onclick = () => { renderHero(current + 1); resetTimer(); };
-
-    heroSection.onmouseenter = () => { paused = true; if (barEl) barEl.style.transition = "none"; };
+    heroSection.onmouseenter = () => { paused = true; barEl.style.transition = "none"; };
     heroSection.onmouseleave = () => { paused = false; startProgress(); resetTimer(); };
-
     renderHero(0);
     resetTimer();
 
-    const totalEps = cfg.series.reduce((sum, item) => sum + Number(item.eps || 0), 0);
-    document.getElementById("stat-series").textContent = cfg.series.length;
-    document.getElementById("stat-eps").textContent = totalEps;
-
+    // Filtro e catálogo
     const fSelect = document.getElementById("f");
     fSelect.innerHTML = `<option value="all">Todas as séries</option>`;
-    cfg.series.forEach(item => {
+    seriesList.forEach(item => {
       const opt = document.createElement("option");
       opt.value = item.id;
       opt.textContent = item.title;
@@ -489,37 +603,46 @@
       const only = fSelect.value;
       const sort = s.value;
 
-      let list = cfg.series.filter(c => {
+      let list = seriesList.filter(c => {
         const hay = (c.title + " " + c.cat + " " + c.status).toLowerCase();
         return (!term || hay.includes(term)) && (only === "all" || c.id === only);
       });
 
       if (sort === "az") list.sort((a, b) => a.title.localeCompare(b.title, "pt"));
+      if (sort === "votes") list.sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
 
       grid.innerHTML = "";
       list.forEach(item => {
         const dotColor = item.accent === "crimson" ? "var(--primary)" : item.accent === "purple" ? "var(--secondary)" : "var(--accent)";
         const textCls = item.accent === "crimson" ? "crimson-text" : item.accent === "purple" ? "purple-text" : "blue-text";
-        const a = document.createElement("a");
-        a.className = "card";
-        a.dataset.accent = item.accent || "crimson";
-        a.href = item.url || "#catalogo";
-        a.innerHTML = `
-          <div class="shot">
+        const videoUrl = (item.url && item.url !== "#catalogo") ? item.url : channelUrl;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.accent = item.accent || "crimson";
+        card.innerHTML = `
+          <a class="shot" href="${videoUrl}" target="_blank" rel="noreferrer" title="Assistir no YouTube">
             <img src="${item.img}" alt="${item.title}" />
             <div class="tags">
               <span class="tag">${item.cat}</span>
               <span class="tag status"><i style="background:${dotColor}"></i>${item.status}</span>
             </div>
             <div class="play"><span>&#9654;</span></div>
-            <div class="figs"><span>&#128077; 0</span><span>&#9829; 0</span></div>
-          </div>
+            <div class="figs"><span>&#128077; ${item.likes ?? 0}</span><span>&#9829; ${item.votes ?? 0}</span></div>
+          </a>
           <div class="body">
-            <h3>${item.title}</h3>
-            <p class="eps ${textCls}">${item.eps} episódios</p>
+            <div>
+              <h3><a href="${videoUrl}" target="_blank" rel="noreferrer">${item.title}</a></h3>
+              <p class="eps ${textCls}">${item.eps} episódios</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${videoUrl}" target="_blank" rel="noreferrer">&#9654; Assistir</a>
+              <a class="btn btn-ghost" href="#galeria" data-open-gallery="${item.id}">Galeria</a>
+            </div>
           </div>
         `;
-        grid.appendChild(a);
+        card.querySelector("[data-open-gallery]").onclick = () => renderGallery(item.id);
+        grid.appendChild(card);
       });
       empty.hidden = list.length !== 0;
     }

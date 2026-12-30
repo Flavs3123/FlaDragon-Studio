@@ -59,7 +59,8 @@
 
   .hero{position:relative;isolation:isolate;overflow:hidden}
   .hero .bg{position:absolute;inset:0}
-  .hero .bg img{width:100%;height:100%;object-fit:cover}
+  .hero .bg img{width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .8s ease}
+  .hero.is-switching .bg img{opacity:.35;transform:scale(1.03)}
   .hero .bg:after{
     content:"";position:absolute;inset:0;
     background:
@@ -86,6 +87,34 @@
   .counts{display:flex;align-items:center;gap:16px;padding-left:4px;font-size:12px;font-weight:500;color:var(--muted)}
   .counts span{display:inline-flex;align-items:center;gap:6px}
   .dot-primary{color:var(--primary)} .dot-accent{color:var(--accent)}
+
+  /* CSS do carrossel */
+  .hero-controls{
+    position:absolute;inset:0;pointer-events:none;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+  }
+  .hero-arrow{
+    pointer-events:auto;width:44px;height:44px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(10,10,11,.55);
+    color:var(--fg);font-size:20px;cursor:pointer;backdrop-filter:blur(10px);
+    display:grid;place-items:center;transition:.2s;
+  }
+  .hero-arrow:hover{border-color:var(--accent);background:rgba(18,18,21,.85)}
+  .hero-dots{
+    position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;
+  }
+  .hero-dot{
+    width:28px;height:5px;border:none;border-radius:999px;padding:0;cursor:pointer;
+    background:rgba(255,255,255,.25);transition:.25s;
+  }
+  .hero-dot.active{width:46px;background:var(--primary)}
+  .hero-progress{
+    position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(255,255,255,.12);
+  }
+  .hero-progress > i{
+    display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));
+    transition:width linear;
+  }
 
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-24px}
   @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -216,8 +245,16 @@
             <span><span class="dot-accent">&#9733;</span> 0 votos</span>
           </div>
         </div>
+        <!-- Indicadores do carrossel -->
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Séries em destaque"></div>
       </div>
     </div>
+    <!-- Controles e barra de progresso do carrossel -->
+    <div class="hero-controls" aria-hidden="false">
+      <button class="hero-arrow" type="button" id="hero-prev" aria-label="Série anterior">&#8249;</button>
+      <button class="hero-arrow" type="button" id="hero-next" aria-label="Próxima série">&#8250;</button>
+    </div>
+    <div class="hero-progress"><i id="hero-bar"></i></div>
   </section>
 
   <div class="wrap">
@@ -338,14 +375,96 @@
     document.getElementById("foot-suffix").textContent = cfg.brand.suffix;
     document.getElementById("nav-channel").href = cfg.brand.channelUrl;
     document.getElementById("btn-sub").href = cfg.brand.channelUrl + "?sub_confirmation=1";
-    document.getElementById("hero-btn").href = cfg.brand.channelUrl;
 
-    document.getElementById("hero-title").textContent = cfg.hero.title;
-    document.getElementById("hero-cat").textContent = cfg.hero.cat;
-    document.getElementById("hero-eps").textContent = cfg.hero.eps;
-    document.getElementById("hero-tagline").textContent = cfg.hero.tagline;
-    document.getElementById("hero-synopsis").textContent = cfg.hero.synopsis;
-    document.getElementById("hero-img").src = cfg.hero.img;
+    /* JS do carrossel no Hero */
+    const heroSection = document.querySelector(".hero");
+    const dotsWrap = document.getElementById("hero-dots");
+    const barEl = document.getElementById("hero-bar");
+    const prevBtn = document.getElementById("hero-prev");
+    const nextBtn = document.getElementById("hero-next");
+
+    const slides = (cfg.series && cfg.series.length)
+      ? cfg.series.map((item, idx) => ({
+          title: item.title,
+          cat: item.cat || cfg.hero.cat,
+          eps: `${item.eps ?? 0} episódios`,
+          tagline: item.tagline || (idx === 0 ? cfg.hero.tagline : `Status: ${item.status || "Em exibição"}`),
+          synopsis: item.synopsis || (idx === 0 ? cfg.hero.synopsis : `${item.title} — série original do catálogo em estilo voxel.`),
+          img: item.img || cfg.hero.img,
+          url: item.url && item.url !== "#catalogo" ? item.url : cfg.brand.channelUrl
+        }))
+      : [cfg.hero];
+
+    const INTERVAL_MS = 5500;
+    let current = 0;
+    let timer = null;
+    let paused = false;
+
+    function startProgress() {
+      if (!barEl) return;
+      barEl.style.transition = "none";
+      barEl.style.width = "0%";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (paused || slides.length <= 1) return;
+          barEl.style.transition = `width ${INTERVAL_MS}ms linear`;
+          barEl.style.width = "100%";
+        });
+      });
+    }
+
+    function renderHero(index) {
+      current = (index + slides.length) % slides.length;
+      const slide = slides[current];
+
+      heroSection.classList.add("is-switching");
+      setTimeout(() => {
+        document.getElementById("hero-title").textContent = slide.title;
+        document.getElementById("hero-cat").textContent = slide.cat;
+        document.getElementById("hero-eps").textContent = slide.eps;
+        document.getElementById("hero-tagline").textContent = slide.tagline;
+        document.getElementById("hero-synopsis").textContent = slide.synopsis;
+        document.getElementById("hero-img").src = slide.img;
+        document.getElementById("hero-btn").href = slide.url;
+
+        Array.from(dotsWrap.children).forEach((dot, i) => {
+          dot.classList.toggle("active", i === current);
+          dot.setAttribute("aria-selected", i === current ? "true" : "false");
+        });
+        heroSection.classList.remove("is-switching");
+      }, 160);
+
+      startProgress();
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      if (slides.length <= 1) return;
+      timer = setInterval(() => {
+        if (!paused) renderHero(current + 1);
+      }, INTERVAL_MS);
+    }
+
+    dotsWrap.innerHTML = "";
+    slides.forEach((s, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hero-dot" + (i === 0 ? " active" : "");
+      btn.title = s.title;
+      btn.setAttribute("role", "tab");
+      btn.addEventListener("click", () => { renderHero(i); resetTimer(); });
+      dotsWrap.appendChild(btn);
+    });
+
+    prevBtn.style.display = nextBtn.style.display = slides.length > 1 ? "grid" : "none";
+    prevBtn.onclick = () => { renderHero(current - 1); resetTimer(); };
+    nextBtn.onclick = () => { renderHero(current + 1); resetTimer(); };
+
+    heroSection.onmouseenter = () => { paused = true; if (barEl) barEl.style.transition = "none"; };
+    heroSection.onmouseleave = () => { paused = false; startProgress(); resetTimer(); };
+
+    renderHero(0);
+    resetTimer();
 
     const totalEps = cfg.series.reduce((sum, item) => sum + Number(item.eps || 0), 0);
     document.getElementById("stat-series").textContent = cfg.series.length;

@@ -1,1061 +1,1015 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>FlaDragon Studio — Seu universo. Suas histórias.</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FLADRAGON STUDIO — Página inicial (demonstração)</title>
+<meta name="description" content="Demonstração estática da página inicial da plataforma de séries de animação voxel." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0b; --fg:#f7f7fa; --card:#121215; --muted:#a4a4b1;
+    --primary:#ff0055; --accent:#00ebff; --secondary:#8b00ff;
+    --border:rgba(255,255,255,.10);
+    --font-heading:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+    --font-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:
+      radial-gradient(900px 500px at 12% -10%, rgba(255,0,85,.16), transparent 70%),
+      radial-gradient(800px 520px at 88% 4%, rgba(139,0,255,.16), transparent 72%),
+      radial-gradient(700px 500px at 50% 100%, rgba(0,235,255,.07), transparent 70%);
+    background-attachment:fixed;
+  }
+  h1,h2,h3{font-family:var(--font-heading);letter-spacing:-.02em;margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+  @media(min-width:640px){.wrap{padding:0 32px}}
 
-  <style>
-    :root {
-      --bg: #06101f;
-      --panel: #0c1b30;
-      --panel-light: #102641;
-      --primary: #168cff;
-      --accent: #53c7ff;
-      --text: #f4f8ff;
-      --muted: #9db0c8;
-      --line: rgba(135, 180, 225, .16);
-      --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
+  header.site{
+    position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);
+    background:rgba(18,18,21,.72);backdrop-filter:blur(18px) saturate(140%);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:700;font-size:18px}
+  .brand .mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:14px;
+    background:var(--primary);color:#fff;box-shadow:0 0 0 1px rgba(255,0,85,.35),0 24px 70px -28px rgba(255,0,85,.7);
+  }
+  .brand .suffix{color:var(--primary)}
+  nav.main{display:none;gap:4px}
+  @media(min-width:768px){nav.main{display:flex}}
+  nav.main a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:.2s}
+  nav.main a:hover{background:rgba(255,255,255,.05);color:var(--fg)}
+  .actions{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:14px;padding:9px 16px;border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
+  .btn-ghost{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--fg)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .hide-sm{display:none}
+  @media(min-width:640px){.hide-sm{display:inline-flex}}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-    }
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
+  .hero{position:relative;isolation:isolate;overflow:hidden}
+  .hero .bg{position:absolute;inset:0}
+  .hero .bg img{width:100%;height:100%;object-fit:cover}
+  .hero .bg:after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.85) 45%,rgba(10,10,11,.15) 100%),
+      linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,.2) 45%,rgba(10,10,11,.7) 100%);
+  }
+  .hero .inner{
+    position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+    min-height:72vh;padding-top:112px;padding-bottom:56px;
+  }
+  @media(min-width:1024px){.hero .inner{min-height:80vh;padding-bottom:80px}}
+  .hero .copy{max-width:640px;animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+  .badge.primary{background:var(--primary);color:#fff}
+  .badge.outline{border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.4);color:var(--fg);backdrop-filter:blur(8px)}
+  .badge.accent{border:1px solid rgba(0,235,255,.4);background:rgba(0,235,255,.1);color:var(--accent);backdrop-filter:blur(8px)}
+  .hero h1{margin-top:20px;font-size:clamp(32px,6vw,60px);line-height:1.03;font-weight:700;text-shadow:0 0 34px rgba(255,0,85,.5)}
+  .hero .tagline{margin:12px 0 0;font-family:var(--font-heading);font-weight:500;font-size:clamp(15px,2vw,18px);color:rgba(247,247,250,.8)}
+  .hero .synopsis{margin:16px 0 0;max-width:560px;font-size:15px;line-height:1.65;color:var(--muted)}
+  .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+  .btn-lg{height:48px;padding:0 26px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  .btn-primary.btn-lg{box-shadow:0 0 0 1px rgba(255,0,85,.4),0 18px 50px -22px rgba(255,0,85,.7);animation:glow 3.4s ease-in-out infinite}
+  .counts{display:flex;align-items:center;gap:16px;padding-left:4px;font-size:12px;font-weight:500;color:var(--muted)}
+  .counts span{display:inline-flex;align-items:center;gap:6px}
+  .dot-primary{color:var(--primary)} .dot-accent{color:var(--accent)}
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      min-height: 72px;
-      padding: 12px 5.5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      background: rgba(5, 15, 29, .94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-    }
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-24px}
+  @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1px solid var(--border);background:rgba(18,18,21,.7);backdrop-filter:blur(12px);border-radius:16px;padding:16px}
+  .stat b{font-family:var(--font-heading);font-size:24px;display:block}
+  .stat span{display:block;margin-top:4px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      font-weight: 900;
-      letter-spacing: .04em;
-      white-space: nowrap;
-    }
+  section.catalog{padding:64px 0}
+  @media(min-width:1024px){section.catalog{padding:96px 0}}
+  .catalog-head{display:flex;flex-direction:column;gap:24px}
+  @media(min-width:1024px){.catalog-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+  .eyebrow{font-family:var(--font-heading);font-size:12px;text-transform:uppercase;letter-spacing:.24em;color:var(--primary);margin:0}
+  .catalog-head h2{margin-top:12px;font-size:clamp(26px,4vw,36px);font-weight:700}
+  .catalog-head p.lead{margin:12px 0 0;max-width:520px;font-size:14px;line-height:1.65;color:var(--muted)}
+  .controls{display:flex;flex-direction:column;gap:8px;width:100%}
+  @media(min-width:640px){.controls{flex-direction:row}}
+  @media(min-width:1024px){.controls{width:auto}}
+  .field{position:relative;flex:1}
+  @media(min-width:640px){.field{width:260px;flex:none}}
+  .field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  input[type=search],select{
+    width:100%;height:44px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.05);
+    color:var(--fg);font-family:var(--font-body);font-size:14px;padding:0 16px;outline:none;
+  }
+  input[type=search]{padding-left:38px}
+  input[type=search]::placeholder{color:var(--muted)}
+  input[type=search]:focus,select:focus{border-color:rgba(0,235,255,.5);box-shadow:0 0 0 2px rgba(0,235,255,.15)}
+  select{appearance:none;padding-right:36px;cursor:pointer}
+  select option{background:#121215;color:var(--fg)}
+  .select-wrap{position:relative}
+  .select-wrap:after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      box-shadow: 0 0 24px color-mix(in srgb, var(--primary) 35%, transparent);
-      font-size: 21px;
-    }
+  .grid{display:grid;gap:24px;margin-top:40px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{
+    position:relative;display:block;overflow:hidden;border-radius:16px;border:1px solid var(--border);
+    background:var(--card);transition:transform .5s,border-color .5s,box-shadow .5s;
+  }
+  .card:hover{transform:translateY(-6px)}
+  .card[data-accent=crimson]:hover{border-color:rgba(255,0,85,.6);box-shadow:0 30px 80px -30px rgba(255,0,85,.9)}
+  .card[data-accent=blue]:hover{border-color:rgba(0,235,255,.6);box-shadow:0 30px 80px -30px rgba(0,235,255,.85)}
+  .card[data-accent=purple]:hover{border-color:rgba(139,0,255,.6);box-shadow:0 30px 80px -30px rgba(139,0,255,.85)}
+  .card .shot{position:relative;aspect-ratio:16/9;overflow:hidden}
+  .card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .card:hover .shot img{transform:scale(1.06)}
+  .card .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent)}
+  .card .tags{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+  .tag{border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:4px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .tag.status{display:inline-flex;align-items:center;gap:6px;color:var(--muted);border-color:rgba(255,255,255,.1)}
+  .tag.status i{width:6px;height:6px;border-radius:999px;display:inline-block}
+  .card .play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+  .card .play span{
+    width:48px;height:48px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.1);
+    backdrop-filter:blur(8px);opacity:0;transform:scale(.9);transition:.3s;
+  }
+  .card:hover .play span{opacity:1;transform:scale(1)}
+  .card .figs{position:absolute;left:0;right:0;bottom:0;display:flex;gap:16px;padding:0 16px 12px;font-size:12px;font-weight:500;color:var(--muted);z-index:2}
+  .card .figs span{display:inline-flex;align-items:center;gap:6px}
+  .card .body{padding:16px}
+  .card h3{font-size:16px;font-weight:600;line-height:1.35}
+  .card .eps{margin:6px 0 0;font-size:12px;font-weight:500}
+  .crimson-text{color:var(--primary)} .blue-text{color:var(--accent)} .purple-text{color:var(--secondary)}
+  .empty{margin-top:56px;border:1px solid var(--border);background:rgba(18,18,21,.6);border-radius:16px;padding:56px 24px;text-align:center}
+  .empty b{font-family:var(--font-heading);font-size:18px}
+  .empty p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 
-    .brand small {
-      display: block;
-      margin-top: 1px;
-      color: var(--accent);
-      font-size: 9px;
-      letter-spacing: .32em;
-    }
+  footer.site{margin-top:96px;border-top:1px solid var(--border);background:rgba(0,0,0,.4)}
+  .foot-grid{display:grid;gap:40px;padding:56px 0}
+  @media(min-width:768px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot-brand{font-family:var(--font-heading);font-size:24px;font-weight:700}
+  .foot-brand span{color:var(--primary)}
+  .foot-grid p{margin:12px 0 0;max-width:360px;font-size:14px;line-height:1.65;color:var(--muted)}
+  .foot-title{font-family:var(--font-heading);font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0}
+  .foot-links{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  .foot-links a{color:var(--muted);transition:.2s}
+  .foot-links a:hover{color:var(--fg)}
+  .foot-links a small{color:rgba(164,164,177,.6);font-size:12px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.05);padding:24px 0;text-align:center;font-size:12px;color:var(--muted)}
 
-    nav { display: flex; align-items: center; gap: 25px; }
-    nav a {
-      color: #c5d4e8;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover { color: white; }
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,0,85,.4),0 18px 50px -22px rgba(255,0,85,.7)}
+    50%{box-shadow:0 0 0 1px rgba(255,0,85,.7),0 22px 70px -18px rgba(255,0,85,.95)}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>if (window.self !== window.top) window.parent.postMessage({ type: 'SANDBOX_DOCUMENT_START' }, '*');</script><script>
+        (function() {
+            if (window.self === window.top) return;
+            var original = console.error;
+            console.error = function(format, error, where) {
+                if (error && typeof where === 'string' && where.indexOf('The above error occurred in') === 0) {
+                    window.parent.postMessage({ type: 'app_caught_error', error: { title: String(error), stack: error.stack || null } }, '*');
+                }
+                return original.apply(this, arguments);
+            };
+        })();
+        </script><script>
+    (function() {
+        var buffer = window.__base44_preview_native_failures;
+        if (!buffer || buffer.version !== 1 || !Array.isArray(buffer.entries)) {
+            buffer = { version: 1, entries: [], listenersInstalled: false };
+            window.__base44_preview_native_failures = buffer;
+        }
+        if (buffer.listenersInstalled) return;
+        function value(object, key) {
+            return object && typeof object[key] === 'string' ? object[key] : '';
+        }
+        function append(message) {
+            if (!message) return;
+            var normalizedMessage = String(message).slice(0, 5000);
+            for (var index = buffer.entries.length - 1; index >= 0; index--) {
+                var existing = buffer.entries[index];
+                if (existing && existing.level === 'error' && existing.message === normalizedMessage) {
+                    buffer.entries.splice(index, 1);
+                }
+            }
+            buffer.entries.push({
+                level: 'error',
+                message: normalizedMessage,
+                timestamp: Date.now()
+            });
+            if (buffer.entries.length > 100) {
+                buffer.entries.splice(0, buffer.entries.length - 100);
+            }
+        }
+        buffer.append = append;
+        function handleError(event) {
+            var target = event && event.target;
+            var tagName = value(target, 'tagName').toLowerCase() || 'window';
+            var isModule = tagName === 'script' && value(target, 'type').toLowerCase() === 'module';
+            var resourceType = isModule ? 'module' : tagName;
+            var url = value(target, 'src') || value(target, 'href') || value(event, 'filename');
+            var detail = value(event, 'message') || value(event && event.error, 'message');
+            var prefix = tagName === 'window' ? 'Native browser error' : 'Failed to load ' + resourceType;
+            append(prefix + (url ? ' ' + url : '') + (detail ? ': ' + detail : ''));
+        }
+        function rejectionReason(reason) {
+            if (typeof reason === 'string') return reason;
+            var message = value(reason, 'message');
+            if (message) return message;
+            try { return JSON.stringify(reason) || String(reason); }
+            catch (e) { return String(reason); }
+        }
+        function handleRejection(event) {
+            append('Unhandled promise rejection: ' + rejectionReason(event && event.reason));
+        }
+        function handleCspViolation(event) {
+            var blockedUri = value(event, 'blockedURI') || 'resource';
+            var directive = value(event, 'violatedDirective');
+            append('Content Security Policy blocked ' + blockedUri + (directive ? ' (' + directive + ')' : ''));
+        }
+        function overlayText(root, selector) {
+            var element = root && root.querySelector(selector);
+            return value(element, 'textContent').trim();
+        }
+        function captureViteOverlay(overlay) {
+            var root = overlay && overlay.shadowRoot;
+            var message = overlayText(root, '.message-body');
+            if (!message) return;
+            var plugin = overlayText(root, '.plugin');
+            var details = ['Vite build error: ' + (plugin ? plugin + ' ' : '') + message];
+            var file = overlayText(root, '.file');
+            var frame = overlayText(root, '.frame');
+            var stack = overlayText(root, '.stack');
+            if (file) details.push('File: ' + file);
+            if (frame) details.push(frame);
+            if (stack) details.push(stack);
+            append(details.join(String.fromCharCode(10)));
+        }
+        function captureViteOverlays(node) {
+            if (!node || node.nodeType !== 1) return;
+            if (node.matches && node.matches('vite-error-overlay')) captureViteOverlay(node);
+            if (!node.querySelectorAll) return;
+            var overlays = node.querySelectorAll('vite-error-overlay');
+            for (var index = 0; index < overlays.length; index++) captureViteOverlay(overlays[index]);
+        }
+        window.addEventListener('error', handleError, true);
+        window.addEventListener('unhandledrejection', handleRejection);
+        window.addEventListener('securitypolicyviolation', handleCspViolation);
+        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+            captureViteOverlays(document.documentElement);
+            new MutationObserver(function(records) {
+                for (var recordIndex = 0; recordIndex < records.length; recordIndex++) {
+                    var nodes = records[recordIndex].addedNodes;
+                    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
+                        captureViteOverlays(nodes[nodeIndex]);
+                    }
+                }
+            }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+        buffer.listenersInstalled = true;
+    })();
+    </script><script data-preview-data-env-pin="true">
+    (function() {
+        var KEY = 'base44_data_env';
+        var APP_API_PATH = "/api/apps/6b28a479bdcdbdc15a0eaf6e/";
+        var STORAGE_KEY = KEY + ':' + APP_API_PATH;
+        var API_ORIGINS = ["https://app.base44.com", "https://base44.app"].map(function(u) { return new URL(u).origin; });
+        var REQUEST_INIT_KEYS = [
+            'method', 'headers', 'credentials', 'mode', 'cache', 'redirect',
+            'referrer', 'referrerPolicy', 'integrity', 'keepalive', 'signal', 'priority',
+        ];
+        var env = new URLSearchParams(window.location.search).get(KEY);
+        try {
+            if (env === 'dev' || env === 'prod') sessionStorage.setItem(STORAGE_KEY, env);
+            else env = sessionStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+        if (env !== 'dev' && env !== 'prod') return;
+        function pin(url) {
+            try {
+                var u = new URL(url, window.location.href);
+                var sameOrigin = u.origin === window.location.origin;
+                if (!sameOrigin && API_ORIGINS.indexOf(u.origin) === -1) return url;
+                // The app's own server routes and TanStack server functions build
+                // their SDK client from this request, so they need the selection too.
+                var appServerPath = sameOrigin && (
+                    u.pathname.startsWith('/api/') || u.pathname.startsWith('/_serverFn/')
+                );
+                if (!appServerPath && !u.pathname.startsWith(APP_API_PATH)) return url;
+                // Privileged function/agent routes trust this app's Preview host,
+                // not a dev parameter sent to the generic SDK API origin.
+                if (u.origin !== window.location.origin && (
+                    u.pathname.startsWith(APP_API_PATH + 'functions/') ||
+                    u.pathname.startsWith(APP_API_PATH + 'agents/')
+                )) {
+                    u = new URL(u.pathname + u.search + u.hash, window.location.origin);
+                }
+                u.searchParams.set(KEY, env);
+                return u.toString();
+            } catch (e) { return url; }
+        }
+        var origFetch = window.fetch;
+        window.fetch = function(input, init) {
+            if (typeof input === 'string' || input instanceof URL) {
+                return origFetch.call(this, pin(String(input)), init);
+            }
+            if (!input || !input.url) return origFetch.call(this, input, init);
+            var pinned = pin(input.url);
+            if (pinned === input.url) return origFetch.call(this, input, init);
+            try {
+                input = new Request(input, init);
+                if (!input.keepalive || !input.body) {
+                    return origFetch.call(this, new Request(pinned, input));
+                }
+                // RequestInit exposes an existing body as a stream, which Fetch
+                // forbids with keepalive. Buffer only that case, after init overrides.
+                var self = this;
+                return input.blob().then(function(body) {
+                    var rebuilt = { body: body };
+                    REQUEST_INIT_KEYS.forEach(function(key) {
+                        if (input[key] !== undefined) rebuilt[key] = input[key];
+                    });
+                    return origFetch.call(self, new Request(pinned, rebuilt));
+                });
+            } catch (error) { return Promise.reject(error); }
+        };
+        var origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function(method, url) {
+            arguments[1] = pin(String(url));
+            return origOpen.apply(this, arguments);
+        };
+        // The realtime socket picks its entity events' environment at the handshake.
+        var OrigWebSocket = window.WebSocket;
+        if (!OrigWebSocket) return;
+        var API_HOSTS = API_ORIGINS.map(function(o) { return new URL(o).host; });
+        function PinnedWebSocket(url, protocols) {
+            try {
+                var u = new URL(url, window.location.href);
+                var appHost = u.host === window.location.host || API_HOSTS.indexOf(u.host) !== -1;
+                if (appHost && u.pathname.startsWith('/ws-user-apps/')) {
+                    u.searchParams.set(KEY, env);
+                    url = u.toString();
+                }
+            } catch (e) {}
+            return new OrigWebSocket(url, protocols);
+        }
+        PinnedWebSocket.prototype = OrigWebSocket.prototype;
+        ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function(k) { PinnedWebSocket[k] = OrigWebSocket[k]; });
+        window.WebSocket = PinnedWebSocket;
+    })();
+    </script><script defer data-preview-inject="true" data-parent-origins="https://app.base44.com https://superagent.base44.com" data-app-id="6b28a479bdcdbdc15a0eaf6e" data-preview-type="sandbox" data-rum-app-id="db50c921-10c3-4f12-bccb-950fa174b708" data-rum-client-token="pubfe8a4f2972b412b4556fd67e77f82cb4" data-dd-site="datadoghq.com" src="https://app.base44.com/builder-bridge.js?t=1798640592"></script><script>
+    (function() {
+        var IGNORE = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1 };
+        const fire = () => window.parent.postMessage({ type: 'IFRAME_CONTENT_READY' }, '*');
+        function check() {
+            var body = document.body;
+            if (!body) return false;
+            for (var idx = 0; idx < body.children.length; idx++) {
+                if (!IGNORE[body.children[idx].tagName]) return true;
+            }
+            return false;
+        }
+        function start() {
+            if (check()) { fire(); return; }
+            var observer = new MutationObserver(function() {
+                if (check()) { fire(); observer.disconnect(); }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b28a479bdcdbdc15a0eaf6e";
+        var PREVIEW_TYPE = "sandbox";
+        var on404 = false;
+        var booted = false;
+        function detect() { return !!document.querySelector('[data-source-location^="PageNotFound:"]'); }
+        function payload() { return { app_id: APP_ID, preview_type: PREVIEW_TYPE, url_path: window.location.pathname }; }
+        function tick() {
+            var now = detect();
+            if (now && !on404) {
+                on404 = true;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND', payload: payload() }, '*');
+            } else if (!now && (on404 || !booted)) {
+                // On first tick of a fresh document, emit a cleared signal even when
+                // not currently on a 404 — the parent may have latched is404=true from
+                // a previous document at the same URL (e.g. after an iframe reload).
+                on404 = false;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var HEADINGS = ["Your app will appear here", "Your app starts here"];
+        var shown = false;
+        var booted = false;
+        var documentId = Math.random().toString(36).slice(2);
+        function detect() {
+            var hs = document.getElementsByTagName('h1');
+            for (var i = 0; i < hs.length; i++) {
+                if (HEADINGS.indexOf((hs[i].textContent || '').trim()) !== -1) return true;
+            }
+            return false;
+        }
+        function payload() { return { app_id: "6b28a479bdcdbdc15a0eaf6e", preview_type: "sandbox", url_path: window.location.pathname, document_id: documentId }; }
+        function tick() {
+            var now = detect();
+            if (now && !shown) {
+                shown = true;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_SHOWN', payload: payload() }, '*');
+            } else if (!now && (shown || !booted)) {
+                shown = false;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function fire() { window.parent.postMessage({ type: 'REACT_ROOT_HAS_CHILDREN' }, '*'); }
+        function findRoot() {
+            return document.getElementById('root')
+                || document.getElementById('app')
+                || document.querySelector('[data-react-root]');
+        }
+        // One-shot: wait for DOMContentLoaded (static HTML parsed by then, so the
+        // Base44 convention <div id="root"> is either present or not coming),
+        // observe the root's childList until the first element child appears,
+        // then fire and disconnect. No tree-wide subtree observer.
+        function start() {
+            var root = findRoot();
+            if (!root) return;
+            if (root.childElementCount > 0) { fire(); return; }
+            var obs = new MutationObserver(function() {
+                if (root.childElementCount > 0) { fire(); obs.disconnect(); }
+            });
+            obs.observe(root, { childList: true });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', start, { once: true });
+        } else { start(); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function postUnsupported(reason) {
+            window.parent.postMessage({
+                type: 'IFRAME_FIRST_CONTENTFUL_PAINT_UNSUPPORTED',
+                payload: { reason: reason, userAgent: navigator.userAgent }
+            }, '*');
+        }
+        if (typeof PerformanceObserver === 'undefined') {
+            postUnsupported('no_performance_observer');
+            return;
+        }
+        try {
+            var obs = new PerformanceObserver(function(list) {
+                var entries = list.getEntries();
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].name === 'first-contentful-paint') {
+                        obs.disconnect();
+                        window.parent.postMessage({ type: 'IFRAME_FIRST_CONTENTFUL_PAINT' }, '*');
+                        return;
+                    }
+                }
+            });
+            obs.observe({ type: 'paint', buffered: true });
+        } catch (e) {
+            postUnsupported('observe_threw:' + (e && e.name ? e.name : 'Error'));
+        }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b28a479bdcdbdc15a0eaf6e";
+        var PREVIEW_TYPE = "sandbox";
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var fired = false;
+        function isViteDep(url) {
+            return typeof url === 'string' && url.indexOf(DEPS_PATH) !== -1;
+        }
+        var confirmed = {};
+        function looksFailed(entry) {
+            // HTTP failure status (Chrome 109+).
+            if (entry.responseStatus && entry.responseStatus >= 400) return true;
+            // Aborted / blocked / network-error: request ran, nothing decoded.
+            // decodedBodySize === 0 distinguishes from cache hits (Safari has no
+            // deliveryType, so we can't rely on it to exclude cached responses).
+            return entry.transferSize === 0
+                && entry.decodedBodySize === 0
+                && entry.duration > 0
+                && entry.responseEnd > 0;
+        }
+        // WebKit has no responseStatus and zeroes every size on a cache hit, so the
+        // size heuristic alone flags every cached dep. Re-ask the server instead; a
+        // rejected HEAD proves nothing, WebKit aborts it when the frame navigates away.
+        function confirmThenReport(entry) {
+            if (confirmed[entry.name]) return;
+            confirmed[entry.name] = true;
+            fetch(entry.name, { method: 'HEAD', cache: 'no-store' }).then(function(res) {
+                var type = res.headers.get('content-type') || '';
+                if (res.status >= 400 || type.indexOf('text/html') !== -1) report(entry, res.status);
+            }, function() {});
+        }
+        function report(entry, confirmedStatus) {
+            if (fired) return;
+            fired = true;
+            var nativeBuffer = window.__base44_preview_native_failures;
+            if (nativeBuffer && typeof nativeBuffer.append === 'function') {
+                nativeBuffer.append('Failed to load module ' + entry.name);
+            }
+            window.parent.postMessage({
+                type: 'SANDBOX_VITE_DEPS_404',
+                payload: {
+                    app_id: APP_ID,
+                    preview_type: PREVIEW_TYPE,
+                    url: entry.name,
+                    initiator_type: entry.initiatorType,
+                    response_status: entry.responseStatus || confirmedStatus
+                }
+            }, '*');
+        }
+        new PerformanceObserver(function(list) {
+            if (fired) return;
+            var entries = list.getEntries();
+            for (var i = 0; i < entries.length; i++) {
+                if (isViteDep(entries[i].name) && looksFailed(entries[i])) {
+                    if ('responseStatus' in entries[i]) {
+                        report(entries[i]);
+                        return;
+                    }
+                    confirmThenReport(entries[i]);
+                }
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (typeof PerformanceObserver === 'undefined') return;
+        var reported = {};
+        // Only the app's own module trees may put an error over the preview. A page
+        // can load an optional classic script (analytics, a widget) that fails while
+        // the app renders perfectly well; that must not read as broken app code.
+        // Recording is deliberately wider than reporting — the console buffer keeps
+        // every failed module for diagnostics.
+        function isAppModule(path) {
+            return path.indexOf('/src/') === 0 || path.indexOf('/base44/') === 0;
+        }
+        function modulePath(url) {
+            try {
+                var path = new URL(url, window.location.href).pathname;
+                // The bridge probes this standard SDK path opportunistically;
+                // legacy/custom apps are allowed not to provide it.
+                if (path === '/src/api/base44Client.js') return '';
+                if (path.indexOf('/node_modules/.vite/deps/') !== -1) return '';
+                return /[.](?:[cm]?[jt]sx?)$/i.test(path) ? path : '';
+            } catch (e) {
+                return '';
+            }
+        }
+        new PerformanceObserver(function(list) {
+            var entries = list.getEntries();
+            for (var index = 0; index < entries.length; index++) {
+                var entry = entries[index];
+                if (entry.initiatorType !== 'script') continue;
+                var status = entry.responseStatus;
+                if (!status) continue;
+                var path = modulePath(entry.name);
+                if (!path) continue;
+                if (status < 400) {
+                    // Recovered (an HMR fix re-requests it). Forget it, or breaking the
+                    // same path again later this document would be silently suppressed.
+                    delete reported[path];
+                    continue;
+                }
+                var message = status === 404
+                    ? 'Module not found: ' + path
+                    : 'Module failed to load (' + status + '): ' + path;
+                var buffer = window.__base44_preview_native_failures;
+                if (buffer && typeof buffer.append === 'function') buffer.append(message);
+                if (!isAppModule(path) || reported[path] || window.self === window.top) continue;
+                reported[path] = true;
+                window.parent.postMessage({
+                    type: 'SANDBOX_MODULE_LOAD_FAILED',
+                    payload: { path: path, status: status, message: message }
+                }, '*');
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') return;
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var QUIESCENCE_MS = 1500;
+        var POLL_MS = 500;
+        var fired = false;
+        var intervalId = setInterval(function() {
+            if (fired) return;
+            var entries = performance.getEntriesByType('resource');
+            var lastDepEnd = 0;
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].name.indexOf(DEPS_PATH) === -1) continue;
+                if (entries[i].responseEnd > lastDepEnd) lastDepEnd = entries[i].responseEnd;
+            }
+            if (lastDepEnd === 0) return;
+            if (performance.now() - lastDepEnd >= QUIESCENCE_MS) {
+                fired = true;
+                clearInterval(intervalId);
+                window.parent.postMessage({ type: 'IFRAME_VITE_DEPS_SETTLED' }, '*');
+            }
+        }, POLL_MS);
+    })();
+    </script><script>
+        window.__base44_sdk_attach = import("/src/api/base44Client.js").then(({ base44 }) => {
+            if (base44) {
+                Object.defineProperty(window, "base44_sdk", {
+                    value: base44,
+                    writable: false,
+                    configurable: true
+                });
+            }
+        }).catch((e) => {
+            // Some legacy/custom apps may not have the standard client module.
+            // Leave window.base44_sdk undefined; PreviewLens can fall back to UI/network checks.
+            window.parent.postMessage({ type: "PREVIEW_LENS_SDK_ATTACH_FAILED", error: String(e) }, "*");
+        });
+        </script><script type="module">
+        try {
+            const { createHotContext } = await import("/@vite/client");
+            const hot = createHotContext("/__builder-bridge-hmr");
+            const previewFEVersion = Number(new URLSearchParams(window.location.search).get("previewFE_version")) || 0;
+        
+            let wsOpenedAt = 0;
+            hot.on("vite:ws:connect", () => {
+                wsOpenedAt = Date.now();
+                window.parent.postMessage({ type: "SANDBOX_WS_CONNECT" }, "*");
+            });
+            hot.on("vite:ws:disconnect", () => {
+                let sw = null;
+                try { sw = navigator.serviceWorker; } catch (e) {}  // SecurityError where storage is denied
+                const staleClient = Date.now() - wsOpenedAt < 1000 && !!(sw && sw.controller);
+                window.parent.postMessage({ type: "SANDBOX_WS_DISCONNECT", payload: { stale_client: staleClient } }, "*");
+                if (!staleClient) return;
+                // Vite awaits this before it reloads, so the reload fetches fresh modules.
+                return Promise.race([
+                    Promise.all([
+                        sw.getRegistrations().then((regs) => Promise.all(regs.map((reg) => reg.unregister()))),
+                        caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))),
+                    ]),
+                    new Promise((resolve) => setTimeout(resolve, 2000)),
+                ]).catch(() => {});
+            });
+    
+            hot.on("vite:error", (payload) => {
+                const err = payload && payload.err && typeof payload.err === "object" ? payload.err : {};
+                const message = typeof err.message === "string" ? err.message : "Unknown build error";
+                const plugin = typeof err.plugin === "string" ? `[plugin:${err.plugin}] ` : "";
+                const details = [`Vite build error: ${plugin}${message}`];
+                const loc = err.loc && typeof err.loc === "object" ? err.loc : null;
+                let file = loc && typeof loc.file === "string"
+                    ? loc.file
+                    : (typeof err.id === "string" ? err.id : "");
+                if (file) {
+                    file = file.split("?")[0];
+                    if (loc && Number.isFinite(loc.line) && Number.isFinite(loc.column)) {
+                        file += `:${loc.line}:${loc.column}`;
+                    }
+                    details.push(`File: ${file}`);
+                }
+                if (typeof err.frame === "string" && err.frame.trim()) details.push(err.frame.trim());
+                if (typeof err.stack === "string" && err.stack.trim()) details.push(err.stack.trim());
 
-    .actions { display: flex; align-items: center; gap: 9px; }
-    .search, .input {
-      min-width: 0;
-      padding: 10px 12px;
-      color: white;
-      background: #0b1b2e;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      outline: none;
-    }
-    .search { width: 190px; }
-    .search:focus, .input:focus, textarea:focus, select:focus {
-      border-color: var(--primary);
-    }
-
-    .button {
-      padding: 10px 14px;
-      color: white;
-      background: #102b49;
-      border: 1px solid #28629a;
-      border-radius: 9px;
-      font-weight: 700;
-    }
-    .button:hover { filter: brightness(1.15); }
-    .button.primary {
-      background: linear-gradient(135deg, var(--primary), #28aaff);
-      border-color: transparent;
-      box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 25%, transparent);
-    }
-    .button.ghost { background: #ffffff0b; border-color: #ffffff35; }
-    .button.danger { background: #6e2030; border-color: #a83a4d; }
-
-    .hero {
-      min-height: 500px;
-      padding: 80px 7%;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 80% 48%, color-mix(in srgb, var(--primary) 32%, transparent), transparent 38%),
-        linear-gradient(90deg, var(--bg), #07172a 55%, #0a2b4b);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -30%;
-      right: -5%;
-      width: 58vw;
-      height: 58vw;
-      border: 1px solid #45baff22;
-      border-radius: 50%;
-      box-shadow: 0 0 0 45px #45baff08, 0 0 0 95px #45baff05;
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 650px; }
-    .eyebrow, .tag {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 16px 0;
-      font-size: clamp(40px, 6vw, 70px);
-      line-height: 1.02;
-      letter-spacing: -.045em;
-    }
-    h1 span { color: var(--accent); }
-    .hero p {
-      max-width: 530px;
-      color: #b8c9dc;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-
-    .dragon-orbit {
-      position: absolute;
-      top: 50%;
-      right: 9%;
-      width: min(33vw, 390px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      transform: translateY(-50%);
-      border: 1px solid #60caff55;
-      border-radius: 50%;
-      box-shadow: 0 0 70px #0d8ee733, inset 0 0 60px #0d8ee722;
-    }
-    .dragon-orbit::before, .dragon-orbit::after {
-      content: "";
-      position: absolute;
-      inset: 25px;
-      border: 1px solid #6bcaff2a;
-      border-radius: 50%;
-    }
-    .dragon-orbit::after { inset: 55px; }
-    .dragon-symbol {
-      font-size: clamp(100px, 17vw, 190px);
-      filter: drop-shadow(0 0 30px var(--primary));
-      transform: rotate(-12deg);
-    }
-
-    main { max-width: 1240px; margin: auto; padding: 42px 5.5% 80px; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin: 10px 0 22px;
-    }
-    .section-head h2 { margin: 7px 0 0; font-size: 26px; }
-    .section-head p, .muted { color: var(--muted); }
-    .section-head p { margin: 6px 0 0; font-size: 13px; }
-
-    .catalog {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .card {
-      overflow: hidden;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--primary);
-      box-shadow: 0 14px 35px #0005;
-    }
-    .poster {
-      height: 300px;
-      padding: 22px;
-      display: flex;
-      align-items: end;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, #0d3153, #071321);
-      background-size: cover;
-      background-position: center;
-    }
-    .poster::before {
-      content: "";
-      position: absolute;
-      top: -90px;
-      right: -70px;
-      width: 260px;
-      height: 260px;
-      border: 1px solid #ffffff22;
-      border-radius: 50%;
-      box-shadow: 0 0 0 30px #ffffff08, 0 0 0 65px #ffffff05;
-    }
-    .poster .symbol {
-      position: absolute;
-      top: 30px;
-      right: 22px;
-      font-size: 100px;
-      opacity: .78;
-      filter: drop-shadow(0 0 22px var(--accent));
-    }
-    .poster-label {
-      position: relative;
-      z-index: 1;
-      color: #9bd8ff;
-      font-size: 11px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      text-shadow: 0 2px 8px #000;
-    }
-    .card-info { padding: 17px 18px 19px; }
-    .card-info h3 { margin: 0 0 8px; font-size: 17px; }
-    .card-info p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .card-actions { display: flex; gap: 9px; margin-top: 15px; }
-    .card-actions .button { flex: 1; padding: 9px 7px; font-size: 12px; }
-
-    .empty { display: none; padding: 20px 0; color: var(--muted); }
-    .notice {
-      margin-top: 45px;
-      padding: 25px 27px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      background: linear-gradient(110deg, #0b2038, #0a1728);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-    .notice h3 { margin: 7px 0 6px; }
-    .notice p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    footer {
-      padding: 27px 5.5%;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      color: #8196b1;
-      font-size: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: #000b;
-    }
-    .overlay.open { display: flex; }
-    .dialog {
-      width: min(680px, 100%);
-      max-height: 90vh;
-      overflow: auto;
-      padding: 25px;
-      position: relative;
-      background: #0b1b30;
-      border: 1px solid #2b5d89;
-      border-radius: 17px;
-      box-shadow: 0 25px 80px #0009;
-    }
-    .dialog h2 { margin: 5px 40px 12px 0; }
-    .dialog p { color: #b4c6dc; line-height: 1.65; }
-    .close {
-      position: absolute;
-      top: 10px;
-      right: 15px;
-      color: white;
-      background: transparent;
-      border: 0;
-      font-size: 27px;
-    }
-
-    .admin-dialog { width: min(850px, 100%); }
-    .admin-section {
-      margin-top: 20px;
-      padding: 17px;
-      background: #08172a;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-    .admin-section h3 { margin: 0 0 13px; font-size: 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field { display: grid; gap: 6px; min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { color: #c5d4e8; font-size: 12px; font-weight: 700; }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 10px 11px;
-      color: white;
-      background: #0c2037;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      outline: none;
-    }
-    .field textarea { min-height: 76px; resize: vertical; }
-    .color-field { display: flex; align-items: center; gap: 10px; }
-    .color-field input[type="color"] {
-      width: 48px;
-      height: 38px;
-      padding: 3px;
-      cursor: pointer;
-    }
-    .admin-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
-    .series-editor {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .series-editor:last-child { border-bottom: 0; }
-    .series-editor strong { display: block; font-size: 13px; }
-    .series-editor small { color: var(--muted); }
-    .series-editor .admin-actions { margin: 0; }
-    .note { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-
-    @media (max-width: 850px) {
-      nav { display: none; }
-      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .poster { height: 250px; }
-      .dragon-orbit { right: -12%; opacity: .35; }
-    }
-    @media (max-width: 560px) {
-      .topbar { min-height: 64px; padding: 10px 4%; }
-      .search { width: 125px; padding: 9px; }
-      #favoritesBtn { display: none; }
-      .hero { min-height: 430px; padding: 60px 6%; }
-      .hero p { font-size: 14px; }
-      .dragon-orbit { right: -42%; width: 80vw; }
-      main { padding: 35px 5% 65px; }
-      .catalog { grid-template-columns: 1fr; gap: 15px; }
-      .poster { height: 260px; }
-      .notice { align-items: flex-start; flex-direction: column; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .series-editor { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-
+                const nativeBuffer = window.__base44_preview_native_failures;
+                if (!nativeBuffer || typeof nativeBuffer.append !== "function") return;
+                nativeBuffer.append(details.join(String.fromCharCode(10)));
+            });
+    
+            let hotUpdateStartedAt = 0;
+            hot.on("vite:beforeUpdate", () => { hotUpdateStartedAt = performance.now(); });
+            hot.on("vite:afterUpdate", () => {
+                const startedAt = hotUpdateStartedAt;
+                requestAnimationFrame(() => {
+                    window.parent.postMessage({ type: "SANDBOX_HOT_UPDATE_PAINTED", duration_ms: performance.now() - startedAt }, "*");
+                });
+            });
+    
+            hot.on("vite:beforeFullReload", (reload) => {
+                window.parent.postMessage({ type: "sandbox:beforeFullReload", payload: {
+                    path: reload?.path ?? null,
+                    triggered_by: reload?.triggeredBy ?? null,
+                    ms_since_ws_connect: wsOpenedAt ? Date.now() - wsOpenedAt : null,  // ~0 = Vite's reload held while no page was connected
+                    page_age_ms: Math.round(performance.now()),
+                } }, "*");
+                if (previewFEVersion > 0) return new Promise(() => {});
+            });
+    
+        } catch (e) {
+            window.parent.postMessage({ type: "SANDBOX_WS_ATTACH_FAILED", error: String(e) }, "*");
+        }
+        </script><script>
+        (function() {
+            var INTERVAL_MS = 30 * 60 * 1000;
+            var PROBE_MS = 15 * 1000;
+            var last = Date.now();
+            function renew() {
+                last = Date.now();
+                fetch("/base44-preview-session", {
+                    credentials: 'same-origin', cache: 'no-store', headers: {"x-base44-preview-keepalive": "1"}
+                }).then(function(r) {
+                    if ((r.status === 401 || r.status === 403) && window.self !== window.top) window.parent.postMessage({ type: "preview:requestRefresh" }, '*');
+                }).catch(function() {});
+            }
+            setInterval(renew, INTERVAL_MS);
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible' && Date.now() - last >= INTERVAL_MS) renew();
+            });
+            // A refused module is an opaque load error (WebKit has no responseStatus), and a grant keyed on IP+UA
+            // ends mid-page when the client's IP changes, so ask whether the session is still there.
+            var pending = 0;
+            function probe() {
+                var wait = last + PROBE_MS - Date.now();
+                if (wait <= 0) renew();
+                else if (!pending) pending = setTimeout(function() { pending = 0; renew(); }, wait);
+            }
+            window.addEventListener('error', probe, true);
+            window.addEventListener('unhandledrejection', probe);
+        })();
+        </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var lastUrl = window.location.href;
+        function notify() {
+            var url = window.location.href;
+            if (url === lastUrl) return;
+            lastUrl = url;
+            window.parent.postMessage({ type: 'APP_CHANGED_URL', url: url }, '*');
+        }
+        var origPush = history.pushState.bind(history);
+        history.pushState = function() { origPush.apply(history, arguments); notify(); };
+        var origReplace = history.replaceState.bind(history);
+        history.replaceState = function() { origReplace.apply(history, arguments); notify(); };
+        window.addEventListener('popstate', notify);
+        window.parent.postMessage({ type: 'APP_CHANGED_URL', url: window.location.href }, '*');
+    })();
+    </script></head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="FlaDragon Studio - início">
-      <span class="brand-mark">🐉</span>
-      <span>FLADRAGON<small>STUDIO</small></span>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#topo">
+      <span class="mark">F</span>
+      <span>FLADRAGON<span class="suffix">STUDIO</span></span>
     </a>
-
-    <nav aria-label="Navegação principal">
-      <a href="#inicio">Início</a>
-      <a href="#producoes">Produções</a>
-      <a href="#sobre">Sobre o estúdio</a>
+    <nav class="main">
+      <a href="#topo">Início</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer">Canal</a>
     </nav>
-
     <div class="actions">
-      <input id="search" class="search" type="search" placeholder="Buscar série..." aria-label="Buscar série">
-      <button class="button" id="favoritesBtn" type="button">♡ Minha lista</button>
-      <button class="button" id="adminBtn" type="button">⚙ Admin</button>
+      <a class="btn btn-ghost hide-sm" href="https://www.youtube.com/@voxelverse?sub_confirmation=1" target="_blank" rel="noreferrer">Subscrever</a>
+      <a class="btn btn-ghost" href="#catalogo">Ver séries</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section class="hero" id="inicio">
-    <div class="hero-content">
-      <div class="eyebrow" id="heroEyebrow">Um estúdio. Muitas histórias.</div>
-      <h1 id="heroTitle">SEU UNIVERSO.<br><span>SUAS HISTÓRIAS.</span></h1>
-      <p id="heroDescription">
-        Conheça as produções originais da FlaDragon Studio. Descubra novos mundos,
-        acompanhe personagens e explore aventuras — tudo em um só lugar.
-      </p>
-      <div class="hero-buttons">
-        <a class="button primary" href="#producoes">Explorar produções&nbsp; →</a>
-        <button class="button ghost" id="aboutButton" type="button">Conheça o estúdio</button>
+<main id="topo">
+  <section class="hero">
+    <div class="bg">
+      <img src="https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/113424205a15fac44479d813351f0594_generated_8cb90a54.png" alt="Guardiões da Espada Lendária" />
+    </div>
+    <div class="wrap inner">
+      <div class="copy">
+        <div class="badges">
+          <span class="badge primary">&#9733; Em destaque</span>
+          <span class="badge outline">Ação</span>
+          <span class="badge accent">17 episódios</span>
+        </div>
+        <h1>Guardiões da Espada Lendária</h1>
+        <p class="tagline">A lâmina escolhe o seu dono. E ela escolheu um aldeão.</p>
+        <p class="synopsis">Quando a Espada Lendária desperta de mil anos de silêncio, Kael — um ferreiro sem nome — vê o seu mundo de pedra ruir. Caçado por ordens antigas e pelos exércitos do Eclipse, ele terá de aprender a empunhar um poder que não compreende antes que o reino de Vharen desapareça.</p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer">&#9654; Assistir agora</a>
+          <a class="btn btn-ghost btn-lg" href="#catalogo">Ver episódios</a>
+          <div class="counts">
+            <span><span class="dot-primary">&#9829;</span> 0</span>
+            <span><span class="dot-accent">&#9733;</span> 0 votos</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="dragon-orbit" aria-hidden="true"><div class="dragon-symbol">🐉</div></div>
   </section>
 
-  <main>
-    <section id="producoes">
-      <div class="section-head">
-        <div>
-          <div class="tag">CATÁLOGO OFICIAL</div>
-          <h2>Produções em destaque</h2>
-          <p>As histórias que fazem parte do universo FlaDragon.</p>
-        </div>
-        <span class="tag" id="seriesCount">03 PRODUÇÕES</span>
-      </div>
-
-      <div class="catalog" id="catalog"></div>
-      <p id="empty" class="empty">Nenhuma produção encontrada.</p>
-    </section>
-
-    <section class="notice" id="sobre">
-      <div>
-        <div class="tag">SOBRE A FLADRAGON</div>
-        <h3 id="aboutTitle">Histórias originais. Acesso gratuito.</h3>
-        <p id="aboutDescription">Uma casa para animações, séries e projetos criativos independentes.</p>
-      </div>
-      <span class="tag">SEU UNIVERSO. SUAS HISTÓRIAS.</span>
-    </section>
-  </main>
-
-  <footer>
-    <span>© <span id="year"></span> FlaDragon Studio. Todos os direitos reservados.</span>
-    <span>Plataforma demonstrativa · Acesso gratuito</span>
-  </footer>
-
-  <div class="overlay" id="seriesOverlay" role="dialog" aria-modal="true" aria-labelledby="seriesTitle">
-    <div class="dialog">
-      <button class="close" data-close="seriesOverlay" type="button" aria-label="Fechar">×</button>
-      <div class="tag">FLADRAGON ORIGINAL</div>
-      <h2 id="seriesTitle"></h2>
-      <p id="seriesDescription"></p>
-      <p class="muted">Sinopse e episódios podem ser adicionados pelo painel de administração.</p>
-      <button class="button primary" type="button" onclick="alert('Os episódios serão disponibilizados quando os vídeos oficiais forem cadastrados.')">
-        Episódios em breve
-      </button>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>4</b><span>Séries originais</span></div>
+      <div class="stat"><b>28</b><span>Episódios</span></div>
+      <div class="stat"><b>0</b><span>Votos da comunidade</span></div>
+      <div class="stat"><b>4K</b><span>Render voxel</span></div>
     </div>
   </div>
 
-  <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <div class="dialog admin-dialog">
-      <button class="close" data-close="adminOverlay" type="button" aria-label="Fechar">×</button>
-      <div class="tag">CONFIGURAÇÕES DO SITE</div>
-      <h2 id="adminTitle">Painel de administração</h2>
-      <p class="note">As alterações são salvas neste navegador. Use exportar para guardar uma cópia das configurações.</p>
-
-      <section class="admin-section">
-        <h3>Visual do site</h3>
-        <div class="form-grid">
+  <section class="catalog" id="catalogo">
+    <div class="wrap">
+      <div class="catalog-head">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Séries do universo voxel</h2>
+          <p class="lead">Animação de blocos com peso de cinema — batalhas de espadas, dragões e impérios esquecidos.</p>
+        </div>
+        <div class="controls">
           <div class="field">
-            <label for="colorPrimary">Cor principal</label>
-            <div class="color-field">
-              <input id="colorPrimary" type="color">
-              <span class="muted">Botões e destaques</span>
-            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Procurar série…" aria-label="Procurar série" />
           </div>
-          <div class="field">
-            <label for="colorAccent">Cor de destaque</label>
-            <div class="color-field">
-              <input id="colorAccent" type="color">
-              <span class="muted">Títulos e detalhes</span>
-            </div>
+          <div class="select-wrap">
+            <select id="f" aria-label="Filtrar por série">
+              <option value="all">Todas as séries</option>
+              <option value="1">Guardiões da Espada Lendária</option>
+              <option value="2">Dragão Carmesim — Viagem a Tokyo</option>
+              <option value="3">O Imperador do Eclipse</option>
+              <option value="4">Raposa Solitária</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="colorBackground">Cor de fundo</label>
-            <div class="color-field">
-              <input id="colorBackground" type="color">
-              <span class="muted">Fundo da página</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="fontFamily">Tipografia</label>
-            <select id="fontFamily">
-              <option value='Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'>Padrão moderna</option>
-              <option value='Arial, Helvetica, sans-serif'>Arial</option>
-              <option value='Georgia, "Times New Roman", serif'>Serifada</option>
-              <option value='"Trebuchet MS", Arial, sans-serif'>Trebuchet</option>
-              <option value='"Courier New", monospace'>Monoespaçada</option>
+          <div class="select-wrap">
+            <select id="s" aria-label="Ordenar">
+              <option value="votes">Mais votadas</option>
+              <option value="favorites">Mais favoritadas</option>
+              <option value="recent">Mais recentes</option>
+              <option value="az">A–Z</option>
             </select>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="admin-section">
-        <h3>Textos da página</h3>
-        <div class="form-grid">
-          <div class="field">
-            <label for="editEyebrow">Texto pequeno do destaque</label>
-            <input id="editEyebrow" type="text">
+      <div class="grid" id="grid">
+        <a class="card" data-accent="crimson" data-id="1" data-title="Guardiões da Espada Lendária" data-cat="Ação" data-tagline="A lâmina escolhe o seu dono. E ela escolheu um aldeão." data-votes="0" data-favs="0" data-order="1" href="#catalogo">
+          <div class="shot">
+            <img src="https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/48c182629009b12918f7bded9b52abd2_generated_c95e9595.png" alt="Guardiões da Espada Lendária" />
+            <div class="tags">
+              <span class="tag">Ação</span>
+              <span class="tag status"><i style="background:var(--primary)"></i>Em exibição</span>
+            </div>
+            <div class="play"><span>&#9654;</span></div>
+            <div class="figs"><span>&#128077; 0</span><span>&#9829; 0</span></div>
           </div>
-          <div class="field">
-            <label for="editHeroTitle">Título principal</label>
-            <input id="editHeroTitle" type="text">
+          <div class="body">
+            <h3>Guardiões da Espada Lendária</h3>
+            <p class="eps crimson-text">17 episódios</p>
           </div>
-          <div class="field full">
-            <label for="editHeroDescription">Descrição do destaque</label>
-            <textarea id="editHeroDescription"></textarea>
-          </div>
-          <div class="field">
-            <label for="editAboutTitle">Título da seção Sobre</label>
-            <input id="editAboutTitle" type="text">
-          </div>
-          <div class="field">
-            <label for="editAboutDescription">Descrição da seção Sobre</label>
-            <textarea id="editAboutDescription"></textarea>
-          </div>
-        </div>
-        <div class="admin-actions">
-          <button class="button primary" id="saveSite" type="button">Salvar alterações</button>
-        </div>
-      </section>
+        </a>
 
-      <section class="admin-section">
-        <h3>Produções</h3>
-        <div id="adminSeriesList"></div>
-        <div class="admin-actions">
-          <button class="button primary" id="addSeries" type="button">＋ Adicionar produção</button>
-        </div>
-      </section>
+        <a class="card" data-accent="blue" data-id="2" data-title="Dragão Carmesim — Viagem a Tokyo" data-cat="Aventura" data-tagline="Uma cidade de neon. Um dragão que não devia existir." data-votes="0" data-favs="0" data-order="2" href="#catalogo">
+          <div class="shot">
+            <img src="https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/fc189bbd93df82e4a52cbcf458989384_generated_f8e2491f.png" alt="Dragão Carmesim — Viagem a Tokyo" />
+            <div class="tags">
+              <span class="tag">Aventura</span>
+              <span class="tag status"><i style="background:var(--accent)"></i>Em exibição</span>
+            </div>
+            <div class="play"><span>&#9654;</span></div>
+            <div class="figs"><span>&#128077; 0</span><span>&#9829; 0</span></div>
+          </div>
+          <div class="body">
+            <h3>Dragão Carmesim — Viagem a Tokyo</h3>
+            <p class="eps blue-text">6 episódios</p>
+          </div>
+        </a>
 
-      <section class="admin-section">
-        <h3>Importar e exportar</h3>
-        <div class="admin-actions">
-          <button class="button" id="exportConfig" type="button">Exportar configurações</button>
-          <button class="button" id="importConfigButton" type="button">Importar configurações</button>
-          <button class="button danger" id="resetConfig" type="button">Restaurar padrão</button>
-          <input id="importFile" type="file" accept=".json,application/json" hidden>
-        </div>
-        <p class="note">As imagens enviadas ficam armazenadas neste navegador. Imagens muito grandes podem exceder o espaço disponível.</p>
-      </section>
+        <a class="card" data-accent="purple" data-id="3" data-title="Guardiões da Espada Lendária: O Imperador do Eclipse" data-cat="Fantasia sombria" data-tagline="A coroa foi forjada na sombra da espada." data-votes="0" data-favs="0" data-order="3" href="#catalogo">
+          <div class="shot">
+            <img src="https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/5874f10aef21151238d86b0a9bc0f1ff_generated_cc565ccb.png" alt="Guardiões da Espada Lendária: O Imperador do Eclipse" />
+            <div class="tags">
+              <span class="tag">Fantasia sombria</span>
+              <span class="tag status"><i style="background:var(--secondary)"></i>Em produção</span>
+            </div>
+            <div class="play"><span>&#9654;</span></div>
+            <div class="figs"><span>&#128077; 0</span><span>&#9829; 0</span></div>
+          </div>
+          <div class="body">
+            <h3>Guardiões da Espada Lendária: O Imperador do Eclipse</h3>
+            <p class="eps purple-text">3 episódios</p>
+          </div>
+        </a>
+
+        <a class="card" data-accent="blue" data-id="4" data-title="Raposa Solitária" data-cat="Drama" data-tagline="Nem todos os heróis voltam para casa." data-votes="0" data-favs="0" data-order="4" href="#catalogo">
+          <div class="shot">
+            <img src="https://media.base44.com/images/public/6b28a479bdcdbdc15a0eaf6e/b4f7752e560f162dd520377c6b443f2f_generated_7d1ee350.png" alt="Raposa Solitária" />
+            <div class="tags">
+              <span class="tag">Drama</span>
+              <span class="tag status"><i style="background:var(--accent)"></i>Concluída</span>
+            </div>
+            <div class="play"><span>&#9654;</span></div>
+            <div class="figs"><span>&#128077; 0</span><span>&#9829; 0</span></div>
+          </div>
+          <div class="body">
+            <h3>Raposa Solitária</h3>
+            <p class="eps blue-text">2 episódios</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <b>Nada encontrado</b>
+        <p>Tenta outro termo ou limpa os filtros.</p>
+      </div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <div class="overlay" id="editSeriesOverlay" role="dialog" aria-modal="true" aria-labelledby="editSeriesTitle">
-    <div class="dialog">
-      <button class="close" data-close="editSeriesOverlay" type="button" aria-label="Fechar">×</button>
-      <div class="tag">CATÁLOGO</div>
-      <h2 id="editSeriesTitle">Editar produção</h2>
-      <div class="form-grid">
-        <div class="field">
-          <label for="seriesNameInput">Nome</label>
-          <input id="seriesNameInput" type="text">
-        </div>
-        <div class="field">
-          <label for="seriesSymbolInput">Símbolo ou emoji</label>
-          <input id="seriesSymbolInput" type="text" maxlength="8" placeholder="🐉">
-        </div>
-        <div class="field full">
-          <label for="seriesDescriptionInput">Descrição</label>
-          <textarea id="seriesDescriptionInput"></textarea>
-        </div>
-        <div class="field full">
-          <label for="seriesImageInput">Imagem de capa</label>
-          <input id="seriesImageInput" type="file" accept="image/*">
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">FLADRAGON<span>STUDIO</span></p>
+        <p>Histórias épicas contadas bloco a bloco. Séries de animação originais em estilo voxel, publicadas episódio a episódio.</p>
+      </div>
+      <div>
+        <p class="foot-title">Navegar</p>
+        <div class="foot-links">
+          <a href="#catalogo">Catálogo</a>
+          <a href="#topo">Início</a>
+          <a href="https://www.youtube.com/@voxelverse?sub_confirmation=1" target="_blank" rel="noreferrer">Subscrever o canal</a>
         </div>
       </div>
-      <div class="admin-actions">
-        <button class="button primary" id="saveSeries" type="button">Salvar produção</button>
-        <button class="button" data-close="editSeriesOverlay" type="button">Cancelar</button>
+      <div>
+        <p class="foot-title">Canal</p>
+        <div class="foot-links">
+          <a href="https://www.youtube.com/@voxelverse" target="_blank" rel="noreferrer">YouTube <small>@voxelverse</small></a>
+          <a href="https://www.instagram.com/voxelverse" target="_blank" rel="noreferrer">Instagram <small>@voxelverse</small></a>
+          <a href="https://www.tiktok.com/@voxelverse" target="_blank" rel="noreferrer">TikTok <small>@voxelverse</small></a>
+          <a href="https://x.com/voxelverse" target="_blank" rel="noreferrer">X <small>@voxelverse</small></a>
+        </div>
       </div>
-      <p class="note">A imagem selecionada será guardada localmente no navegador.</p>
     </div>
+    <div class="foot-bottom">© 2026 Voxelverse Studio. Todas as séries e personagens são obras originais.</div>
   </div>
+</footer>
 
-  <script>
-    const defaultData = {
-      theme: {
-        primary: "#168cff",
-        accent: "#53c7ff",
-        background: "#06101f",
-        font: 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
-      },
-      content: {
-        eyebrow: "Um estúdio. Muitas histórias.",
-        heroTitle: "SEU UNIVERSO. SUAS HISTÓRIAS.",
-        heroDescription: "Conheça as produções originais da FlaDragon Studio. Descubra novos mundos, acompanhe personagens e explore aventuras — tudo em um só lugar.",
-        aboutTitle: "Histórias originais. Acesso gratuito.",
-        aboutDescription: "Uma casa para animações, séries e projetos criativos independentes."
-      },
-      series: [
-        {
-          id: "fox",
-          title: "Raposa Solitária",
-          description: "Uma produção original da FlaDragon Studio.",
-          symbol: "🦊",
-          image: ""
-        },
-        {
-          id: "dragon",
-          title: "Dragão Carmesim – Viagem a Tokyo",
-          description: "Uma produção original da FlaDragon Studio.",
-          symbol: "🐉",
-          image: ""
-        },
-        {
-          id: "sword",
-          title: "Guardiões da Espada Lendária",
-          description: "Uma produção original da FlaDragon Studio.",
-          symbol: "⚔️",
-          image: ""
-        }
-      ]
-    };
+<script>
+  var grid = document.getElementById("grid");
+  var q = document.getElementById("q");
+  var f = document.getElementById("f");
+  var s = document.getElementById("s");
+  var empty = document.getElementById("empty");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
 
-    const STORAGE_KEY = "fladragon-site-config-v1";
-    const FAVORITES_KEY = "fladragon-favorites";
-    let data = loadData();
-    let favorites = loadFavorites();
-    let editingSeriesId = null;
-    let editingImage = "";
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var only = f.value;
+    var sort = s.value;
 
-    function clone(value) {
-      return JSON.parse(JSON.stringify(value));
-    }
-
-    function loadData() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.theme && saved.content && Array.isArray(saved.series)) {
-          return saved;
-        }
-      } catch (error) {
-        console.warn("Não foi possível carregar as configurações salvas.", error);
-      }
-      return clone(defaultData);
-    }
-
-    function loadFavorites() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
-        return Array.isArray(saved) ? saved : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        return true;
-      } catch {
-        alert("Não foi possível salvar. Tente usar uma imagem menor ou remova algumas imagens.");
-        return false;
-      }
-    }
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-    }
-
-    function applyTheme() {
-      document.documentElement.style.setProperty("--primary", data.theme.primary);
-      document.documentElement.style.setProperty("--accent", data.theme.accent);
-      document.documentElement.style.setProperty("--bg", data.theme.background);
-      document.documentElement.style.setProperty("--font", data.theme.font);
-    }
-
-    function renderContent() {
-      document.getElementById("heroEyebrow").textContent = data.content.eyebrow;
-      document.getElementById("heroTitle").innerHTML =
-        escapeHtml(data.content.heroTitle).replace(/\.\s+/g, ".<br><span>").replace(/$/, "</span>");
-      document.getElementById("heroDescription").textContent = data.content.heroDescription;
-      document.getElementById("aboutTitle").textContent = data.content.aboutTitle;
-      document.getElementById("aboutDescription").textContent = data.content.aboutDescription;
-    }
-
-    function renderCatalog() {
-      const catalog = document.getElementById("catalog");
-      catalog.innerHTML = "";
-
-      data.series.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.id = item.id;
-
-        const poster = document.createElement("div");
-        poster.className = "poster";
-        if (item.image) poster.style.backgroundImage = `linear-gradient(#06101f44,#06101f66), url("${item.image}")`;
-
-        const symbol = document.createElement("span");
-        symbol.className = "symbol";
-        symbol.textContent = item.symbol || "🎬";
-
-        const label = document.createElement("span");
-        label.className = "poster-label";
-        label.textContent = "FlaDragon Original";
-        poster.append(symbol, label);
-
-        const info = document.createElement("div");
-        info.className = "card-info";
-
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-
-        const description = document.createElement("p");
-        description.textContent = item.description;
-
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
-
-        const detailsButton = document.createElement("button");
-        detailsButton.className = "button primary";
-        detailsButton.type = "button";
-        detailsButton.textContent = "Ver detalhes";
-        detailsButton.addEventListener("click", () => openSeries(item.id));
-
-        const favoriteButton = document.createElement("button");
-        favoriteButton.className = "button";
-        favoriteButton.type = "button";
-        updateFavoriteButton(favoriteButton, item.id);
-        favoriteButton.addEventListener("click", () => toggleFavorite(item.id));
-
-        actions.append(detailsButton, favoriteButton);
-        info.append(title, description, actions);
-        card.append(poster, info);
-        catalog.append(card);
-      });
-
-      document.getElementById("seriesCount").textContent =
-        `${String(data.series.length).padStart(2, "0")} PRODUÇÕES`;
-
-      applySearch();
-      renderAdminSeries();
-    }
-
-    function updateFavoriteButton(button, id) {
-      const isFavorite = favorites.includes(id);
-      button.textContent = isFavorite ? "♥ Favoritado" : "♡ Favoritar";
-      if (isFavorite) button.setAttribute("aria-pressed", "true");
-      else button.setAttribute("aria-pressed", "false");
-    }
-
-    function toggleFavorite(id) {
-      favorites = favorites.includes(id)
-        ? favorites.filter(item => item !== id)
-        : [...favorites, id];
-
-      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-      renderCatalog();
-    }
-
-    function applySearch() {
-      const query = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
-      let visible = 0;
-
-      document.querySelectorAll("#catalog .card").forEach(card => {
-        const item = data.series.find(series => series.id === card.dataset.id);
-        const matches = item && `${item.title} ${item.description}`.toLocaleLowerCase("pt-BR").includes(query);
-        card.hidden = !matches;
-        if (matches) visible++;
-      });
-
-      document.getElementById("empty").style.display = visible ? "none" : "block";
-    }
-
-    function openSeries(id) {
-      const item = data.series.find(series => series.id === id);
-      if (!item) return;
-      document.getElementById("seriesTitle").textContent = item.title;
-      document.getElementById("seriesDescription").textContent = item.description;
-      openOverlay("seriesOverlay");
-    }
-
-    function openOverlay(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeOverlay(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openAdmin() {
-      document.getElementById("colorPrimary").value = data.theme.primary;
-      document.getElementById("colorAccent").value = data.theme.accent;
-      document.getElementById("colorBackground").value = data.theme.background;
-      document.getElementById("fontFamily").value = data.theme.font;
-      document.getElementById("editEyebrow").value = data.content.eyebrow;
-      document.getElementById("editHeroTitle").value = data.content.heroTitle;
-      document.getElementById("editHeroDescription").value = data.content.heroDescription;
-      document.getElementById("editAboutTitle").value = data.content.aboutTitle;
-      document.getElementById("editAboutDescription").value = data.content.aboutDescription;
-      renderAdminSeries();
-      openOverlay("adminOverlay");
-    }
-
-    function renderAdminSeries() {
-      const list = document.getElementById("adminSeriesList");
-      if (!list) return;
-      list.innerHTML = "";
-
-      if (!data.series.length) {
-        list.innerHTML = '<p class="note">Nenhuma produção cadastrada.</p>';
-        return;
-      }
-
-      data.series.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "series-editor";
-
-        const details = document.createElement("div");
-        const title = document.createElement("strong");
-        title.textContent = item.title;
-        const description = document.createElement("small");
-        description.textContent = item.description;
-        details.append(title, description);
-
-        const actions = document.createElement("div");
-        actions.className = "admin-actions";
-
-        const editButton = document.createElement("button");
-        editButton.className = "button";
-        editButton.type = "button";
-        editButton.textContent = "Editar";
-        editButton.addEventListener("click", () => editSeries(item.id));
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "button danger";
-        deleteButton.type = "button";
-        deleteButton.textContent = "Excluir";
-        deleteButton.addEventListener("click", () => deleteSeries(item.id));
-
-        actions.append(editButton, deleteButton);
-        row.append(details, actions);
-        list.append(row);
-      });
-    }
-
-    function editSeries(id) {
-      const item = id ? data.series.find(series => series.id === id) : null;
-      editingSeriesId = item ? item.id : null;
-      editingImage = item ? item.image : "";
-
-      document.getElementById("editSeriesTitle").textContent = item ? "Editar produção" : "Adicionar produção";
-      document.getElementById("seriesNameInput").value = item ? item.title : "";
-      document.getElementById("seriesSymbolInput").value = item ? item.symbol : "🎬";
-      document.getElementById("seriesDescriptionInput").value = item ? item.description : "";
-      document.getElementById("seriesImageInput").value = "";
-      openOverlay("editSeriesOverlay");
-    }
-
-    function deleteSeries(id) {
-      const item = data.series.find(series => series.id === id);
-      if (!item || !confirm(`Excluir "${item.title}"?`)) return;
-
-      data.series = data.series.filter(series => series.id !== id);
-      favorites = favorites.filter(favorite => favorite !== id);
-      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-
-      if (saveData()) {
-        renderCatalog();
-      }
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("adminBtn").addEventListener("click", openAdmin);
-    document.getElementById("search").addEventListener("input", applySearch);
-
-    document.getElementById("favoritesBtn").addEventListener("click", () => {
-      const search = document.getElementById("search");
-      search.value = "";
-      document.querySelectorAll("#catalog .card").forEach(card => {
-        card.hidden = !favorites.includes(card.dataset.id);
-      });
-      const count = document.querySelectorAll("#catalog .card:not([hidden])").length;
-      document.getElementById("empty").style.display = count ? "none" : "block";
-      document.getElementById("producoes").scrollIntoView({ behavior: "smooth" });
+    var list = cards.filter(function (c) {
+      var hay = (c.dataset.title + " " + c.dataset.cat + " " + c.dataset.tagline).toLowerCase();
+      var matchTerm = !term || hay.indexOf(term) !== -1;
+      var matchSeries = only === "all" || c.dataset.id === only;
+      return matchTerm && matchSeries;
     });
 
-    document.getElementById("aboutButton").addEventListener("click", () => {
-      document.getElementById("seriesTitle").textContent = "Sobre a FlaDragon Studio";
-      document.getElementById("seriesDescription").textContent =
-        "A FlaDragon Studio é um estúdio independente dedicado à criação e distribuição de animações e séries originais. Nosso slogan é: Seu universo. Suas histórias.";
-      openOverlay("seriesOverlay");
+    list.sort(function (a, b) {
+      if (sort === "votes") return Number(b.dataset.votes) - Number(a.dataset.votes);
+      if (sort === "favorites") return Number(b.dataset.favs) - Number(a.dataset.favs);
+      if (sort === "recent") return Number(b.dataset.order) - Number(a.dataset.order);
+      return a.dataset.title.localeCompare(b.dataset.title, "pt");
     });
 
-    document.getElementById("saveSite").addEventListener("click", () => {
-      data.theme.primary = document.getElementById("colorPrimary").value;
-      data.theme.accent = document.getElementById("colorAccent").value;
-      data.theme.background = document.getElementById("colorBackground").value;
-      data.theme.font = document.getElementById("fontFamily").value;
+    cards.forEach(function (c) { c.style.display = "none"; });
+    list.forEach(function (c) { c.style.display = "block"; grid.appendChild(c); });
+    empty.hidden = list.length !== 0;
+  }
 
-      data.content.eyebrow = document.getElementById("editEyebrow").value.trim();
-      data.content.heroTitle = document.getElementById("editHeroTitle").value.trim();
-      data.content.heroDescription = document.getElementById("editHeroDescription").value.trim();
-      data.content.aboutTitle = document.getElementById("editAboutTitle").value.trim();
-      data.content.aboutDescription = document.getElementById("editAboutDescription").value.trim();
-
-      if (saveData()) {
-        applyTheme();
-        renderContent();
-        alert("Configurações salvas.");
-      }
-    });
-
-    document.getElementById("addSeries").addEventListener("click", () => editSeries(null));
-
-    document.getElementById("saveSeries").addEventListener("click", async () => {
-      const title = document.getElementById("seriesNameInput").value.trim();
-      const description = document.getElementById("seriesDescriptionInput").value.trim();
-      const symbol = document.getElementById("seriesSymbolInput").value.trim() || "🎬";
-      const file = document.getElementById("seriesImageInput").files[0];
-
-      if (!title) {
-        alert("Digite o nome da produção.");
-        return;
-      }
-
-      if (file) {
-        if (!file.type.startsWith("image/")) {
-          alert("Selecione um arquivo de imagem.");
-          return;
-        }
-        try {
-          editingImage = await readFileAsDataUrl(file);
-        } catch {
-          alert("Não foi possível carregar essa imagem.");
-          return;
-        }
-      }
-
-      if (editingSeriesId) {
-        const item = data.series.find(series => series.id === editingSeriesId);
-        if (item) Object.assign(item, { title, description, symbol, image: editingImage });
-      } else {
-        data.series.push({
-          id: `series-${Date.now()}`,
-          title,
-          description,
-          symbol,
-          image: editingImage
-        });
-      }
-
-      if (saveData()) {
-        renderCatalog();
-        closeOverlay("editSeriesOverlay");
-      }
-    });
-
-    document.getElementById("exportConfig").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "fladragon-configuracoes.json";
-      link.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("importConfigButton").addEventListener("click", () => {
-      document.getElementById("importFile").click();
-    });
-
-    document.getElementById("importFile").addEventListener("change", async event => {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      try {
-        const imported = JSON.parse(await file.text());
-        if (!imported.theme || !imported.content || !Array.isArray(imported.series)) {
-          throw new Error("Formato inválido");
-        }
-
-        data = imported;
-        if (saveData()) {
-          applyTheme();
-          renderContent();
-          renderCatalog();
-          openAdmin();
-          alert("Configurações importadas.");
-        }
-      } catch {
-        alert("Não foi possível importar. Selecione um arquivo JSON exportado por este site.");
-      } finally {
-        event.target.value = "";
-      }
-    });
-
-    document.getElementById("resetConfig").addEventListener("click", () => {
-      if (!confirm("Restaurar o site para as configurações iniciais?")) return;
-      data = clone(defaultData);
-      favorites = [];
-      localStorage.removeItem(FAVORITES_KEY);
-      if (saveData()) {
-        applyTheme();
-        renderContent();
-        renderCatalog();
-        openAdmin();
-      }
-    });
-
-    document.querySelectorAll("[data-close]").forEach(button => {
-      button.addEventListener("click", () => closeOverlay(button.dataset.close));
-    });
-
-    document.querySelectorAll(".overlay").forEach(overlay => {
-      overlay.addEventListener("click", event => {
-        if (event.target === overlay) closeOverlay(overlay.id);
-      });
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        document.querySelectorAll(".overlay.open").forEach(overlay => closeOverlay(overlay.id));
-      }
-    });
-
-    applyTheme();
-    renderContent();
-    renderCatalog();
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  q.addEventListener("input", apply);
+  f.addEventListener("change", apply);
+  s.addEventListener("change", apply);
+  apply();
+</script>
 </body>
 </html>
